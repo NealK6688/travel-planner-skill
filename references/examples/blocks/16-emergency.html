@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>印尼行程 · 救命卡</title>
+<style>
+:root{
+  --paper:#F7F2E9; --card:#FFFDF8; --ink:#26221C; --ink2:#6E6558;
+  --line:#E2D9C8; --lava:#C75B39; --deep:#1F5673; --warnbg:#FDF3E3; --well:#F1EADC;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:16px/1.65 -apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+b,strong{font-weight:700}
+button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
+[id]{scroll-margin-top:64px}
+/* 地点色系统 */
+.loc-jkt{--loc:#8B8578;--loct:#EEECE8;--locd:#5E594E}
+.loc-ubu{--loc:#C75B39;--loct:#F7E4DC;--locd:#A34526}
+.loc-div{--loc:#0E7C86;--loct:#DCEDEE;--locd:#0A5A62}
+.loc-pen{--loc:#3E8E5A;--loct:#E0EEE5;--locd:#2C6B42}
+.loc-kmd{--loc:#1F5673;--loct:#DEE7EC;--locd:#17435B}
+.loc-ulu{--loc:#D98E32;--loct:#F9EBD8;--locd:#A4661B}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:52px 0 34px;overflow:hidden}
+.hero .deco{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;pointer-events:none}
+.kicker{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;letter-spacing:.22em;color:var(--lava);text-transform:uppercase;margin-bottom:14px}
+h1{font-size:38px;line-height:1.18;font-weight:800;letter-spacing:.01em}
+h1 em{font-style:normal;color:var(--lava)}
+.hsub{margin-top:14px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12.5px;color:var(--ink2);letter-spacing:.05em}
+.htag{margin-top:10px;font-size:14.5px;color:var(--ink2)}
+.htag b{color:var(--ink)}
+
+/* 登机牌 */
+.pass{position:relative;margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:12px;display:flex;overflow:hidden;box-shadow:0 2px 10px rgba(38,34,28,.05)}
+.pass-main{flex:1;padding:14px 16px;min-width:0}
+.pass-label{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.leg{display:flex;align-items:center;gap:10px;padding:10px 0}
+.leg+.leg{border-top:2px dashed var(--line)}
+.apt{min-width:62px}
+.apt b{display:block;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:23px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.apt span{font-size:11px;color:var(--ink2);white-space:nowrap}
+.apt.r{text-align:right}
+.fl{flex:1;text-align:center;min-width:0}
+.fl .fno{display:block;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10px;color:var(--ink2);letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl .rail{position:relative;border-top:2px dashed var(--line);margin:8px 4px}
+.fl .rail i{position:absolute;left:50%;top:-11px;transform:translateX(-50%);font-style:normal;font-size:13px;background:var(--card);padding:0 4px}
+.fl .fdt{display:block;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10px;color:var(--lava);letter-spacing:.06em}
+.pass-stub{width:54px;border-left:2px dashed var(--line);position:relative;display:flex;align-items:center;justify-content:center}
+.pass-stub::before,.pass-stub::after{content:'';position:absolute;left:-9px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:1px solid var(--line)}
+.pass-stub::before{top:-9px}.pass-stub::after{bottom:-9px}
+.stub-in{display:flex;flex-direction:column;align-items:center;gap:8px}
+.barcode{width:24px;height:70px;background:repeating-linear-gradient(180deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 10px);opacity:.75}
+.stub-txt{writing-mode:vertical-rl;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:9px;letter-spacing:.2em;color:var(--ink2)}
+
+/* ---------- sticky nav ---------- */
+.nav{position:sticky;top:0;z-index:60;background:var(--paper);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:2px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.nav button{flex:0 0 auto;padding:13px 10px;font-size:14px;font-weight:600;color:var(--ink2);border-bottom:3px solid transparent;white-space:nowrap}
+.nav button:active,.nav button:hover{color:var(--lava);border-bottom-color:var(--lava)}
+
+/* ---------- 区块标题 ---------- */
+section{padding:44px 0 8px}
+.mapbox{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.mapscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mapscroll svg{display:block;width:100%;height:auto}
+.maphint{font-size:11px;color:var(--ink2);padding:8px 12px;border-top:1px dashed var(--line);font-family:ui-monospace,"SF Mono",Menlo,monospace}
+/* 景点实拍 */
+.shots{display:flex;gap:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 2px;padding-bottom:6px;scroll-snap-type:x mandatory}
+.shots::-webkit-scrollbar{height:5px}.shots::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.shots figure{flex:0 0 74%;max-width:290px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.shots.one figure{flex:1 1 100%;max-width:none}
+.shots img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:var(--well)}
+.shots figcaption{padding:7px 9px 8px}
+.shots figcaption b{display:block;font-size:12.5px;line-height:1.35}
+.shots figcaption i{display:block;font-style:normal;font-size:11px;color:var(--ink2);margin-top:2px}
+.shots figcaption s{display:block;text-decoration:none;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:9px;color:#9A9184;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 预订链接 */
+.bkl{margin-top:9px;border-top:1px dashed var(--line);padding-top:8px;display:flex;flex-direction:column;gap:6px}
+.bkl-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;font-size:12.5px}
+.bkl-row>b{font-weight:700}
+.bkl-row .tier{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:9.5px;color:#fff;background:var(--loc,#8B8578);border-radius:4px;padding:1px 5px}
+.bkl-row .pr{color:var(--ink2);font-size:11.5px;margin-right:2px}
+.bkl a{font-size:11.5px;border:1px solid var(--line);border-radius:5px;padding:2px 7px;color:var(--deep);background:var(--card);white-space:nowrap;text-decoration:none}
+.bkl a:hover{border-color:var(--deep)}
+.bkl a.off{color:var(--lava);font-weight:700}
+.bkl-foot{font-size:11px;color:var(--ink2);margin-top:2px}
+.bkl-row .nt{flex:1 0 100%;font-size:11px;color:var(--lava);margin-top:1px}
+.sh{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.sh em{font:italic 700 30px Georgia,"Times New Roman",serif;color:var(--lava);line-height:1}
+.sh h2{font-size:22px;font-weight:800}
+.sh span{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10px;letter-spacing:.18em;color:var(--ink2);text-transform:uppercase}
+.slead{font-size:14px;color:var(--ink2);margin-bottom:18px}
+
+/* ---------- 速览 ---------- */
+.route{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 4px 2px;margin-bottom:14px}
+.route svg{width:100%;height:auto;display:block}
+.stats{display:flex;gap:8px;margin-bottom:14px}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 4px;text-align:center;min-width:0}
+.stat b{display:block;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:20px;font-variant-numeric:tabular-nums;color:var(--deep)}
+.stat span{font-size:10.5px;color:var(--ink2);white-space:nowrap}
+.chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:2px 0 10px}
+.chip{scroll-snap-align:start;flex:0 0 auto;background:var(--loct);color:var(--locd);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;line-height:1.35;text-align:left;min-height:44px}
+.chip b{display:block;font-size:12px}
+
+/* ---------- 逐日 ---------- */
+.tl{position:relative;margin-left:7px;border-left:2px dashed var(--line);padding-left:14px}
+.day{position:relative;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--loc);border-radius:12px;overflow:hidden;box-shadow:0 1px 6px rgba(38,34,28,.04)}
+.day::before{content:'';position:absolute;left:-25px;top:24px;width:12px;height:12px;border-radius:50%;background:var(--loc);border:2px solid var(--paper);z-index:1}
+.dhead{display:flex;align-items:baseline;gap:9px;padding:14px 14px 2px;flex-wrap:wrap}
+.dnum{font:italic 700 30px Georgia,"Times New Roman",serif;color:var(--loc);line-height:1}
+.ddate{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11.5px;color:var(--ink2);letter-spacing:.04em}
+.dchip{background:var(--loct);color:var(--locd);font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
+.dmode{margin-left:auto;font-size:14px;letter-spacing:2px}
+.dtheme{padding:4px 14px 12px;font-size:16px;font-weight:700}
+.tick{position:relative;border-top:2px dashed var(--line)}
+.tick::before,.tick::after{content:'';position:absolute;top:-8px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:1px solid var(--line)}
+.tick::before{left:-12px}.tick::after{right:-12px}
+.dbody{padding:12px 14px 14px}
+.tr{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:4.5px 0;font-size:14.5px}
+.tr time{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink2);padding-top:3px;font-variant-numeric:tabular-nums}
+.tr .sub{color:var(--ink2);font-size:13px}
+.dsplit{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11px;letter-spacing:.1em;color:var(--locd);background:var(--loct);display:inline-block;padding:1px 8px;border-radius:4px;margin:8px 0 2px}
+.dmeta{background:var(--well);border-radius:8px;padding:9px 12px;font-size:13.5px;margin-top:10px;display:grid;gap:5px}
+.dmeta p{display:grid;grid-template-columns:24px 1fr;gap:6px}
+.tg{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10px;font-weight:700;padding:2px 0;border-radius:4px;text-align:center;align-self:start;margin-top:3px}
+.tg.st{background:#E5E2DB;color:#5E594E}
+.tg.ea{background:#F3E3CB;color:#A4661B}
+.warn{background:var(--warnbg);border-left:3px solid var(--lava);padding:8px 12px;border-radius:0 8px 8px 0;font-size:13.5px;margin-top:10px}
+.warn b{color:#A34526}
+.day details{background:var(--well);border-radius:8px;padding:9px 12px;margin-top:10px;font-size:13.5px}
+.day summary{list-style:none;cursor:pointer;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;color:var(--deep);letter-spacing:.05em}
+.day summary::-webkit-details-marker{display:none}
+.day summary::before{content:'▸ ';color:var(--lava)}
+.day details[open] summary::before{content:'▾ '}
+.day details ul{list-style:none;margin-top:8px}
+.day details li{padding:3px 0 3px 14px;position:relative;color:#4d463c}
+.day details li::before{content:'·';position:absolute;left:2px;color:var(--lava);font-weight:800}
+.alt{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10px;font-weight:700;background:#E7E0F0;color:#5B4A82;padding:1px 5px;border-radius:3px;margin-right:4px}
+/* 交通 connector */
+.conn{display:flex;justify-content:flex-start;padding:12px 0 12px 4px}
+.conn span{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11.5px;color:var(--ink2);background:var(--paper);border:1px dashed var(--line);border-radius:999px;padding:5px 13px}
+.gap{height:14px}
+/* 高光卡 */
+.star .banner{display:block;width:100%;height:auto}
+.starlab{position:absolute;top:10px;right:12px;z-index:2;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10px;letter-spacing:.14em;background:var(--ink);color:#F7F2E9;padding:4px 10px;border-radius:999px;opacity:.92}
+
+/* ---------- 行前 ---------- */
+.phase{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.ph{display:flex;align-items:center;gap:10px;padding:11px 14px;background:var(--well);border-bottom:1px solid var(--line)}
+.ph b{font-size:15px}
+.ph .hot{margin-left:auto;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10.5px;color:var(--lava);font-weight:700;text-align:right}
+.ck{list-style:none;padding:8px 14px 12px}
+.ck li{position:relative;padding:6px 0 6px 26px;font-size:14px}
+.ck li::before{content:'';position:absolute;left:0;top:10px;width:13px;height:13px;border:2px solid var(--deep);border-radius:4px;opacity:.55}
+.ck li .p{color:var(--ink2);font-size:13px}
+.packs{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px 14px}
+.packs span{font-size:12.5px;background:var(--well);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.packs span.no{background:var(--warnbg);color:#A34526;border-color:#EAD3BC}
+/* 住宿清单 */
+.stay{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin-bottom:9px;border-left:4px solid var(--loc)}
+.stay-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:3px}
+.stay-h b{font-size:15px}
+.stay-h em{font-style:normal;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink2)}
+.lock{margin-left:auto;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10.5px;font-weight:700;color:var(--lava);white-space:nowrap}
+.stay p{font-size:13px;color:var(--ink2)}
+.stay p b{color:var(--ink);font-weight:600}
+
+/* ---------- 美食 ---------- */
+.foods{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:16px}
+.food{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.food b{display:block;font-size:14.5px}
+.food i{font-style:normal;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11px;color:var(--lava);font-variant-numeric:tabular-nums}
+.food p{font-size:12px;color:var(--ink2);line-height:1.5;margin-top:2px}
+.tipbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:12px}
+.tipbox h3{font-size:15px;margin-bottom:7px}
+.tipbox ol,.tipbox ul{padding-left:18px;font-size:13.5px;color:#4d463c}
+.tipbox li{padding:2.5px 0}
+.tipbox li b{color:var(--ink)}
+
+/* ---------- 预算 ---------- */
+.btable{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:var(--well);text-align:left;padding:9px 10px;font-size:12px;font-family:ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.03em;color:var(--ink2)}
+td{padding:8px 10px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;vertical-align:top}
+td:first-child{color:var(--ink);font-weight:600}
+td+td,th+th{text-align:right;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px}
+tbody tr:nth-child(even) td{background:#FBF7EE}
+.totals{display:grid;gap:9px;margin-top:12px}
+.total{display:flex;align-items:baseline;gap:10px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--deep);border-radius:10px;padding:11px 14px}
+.total.hotb{border-left-color:var(--lava)}
+.total b{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:17px;margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.total span{font-size:14px}
+.bnote{font-size:12.5px;color:var(--ink2);margin-top:10px}
+
+/* ---------- 救命卡 ---------- */
+.nofly{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 8px 6px;margin-bottom:14px}
+.nofly svg{width:100%;height:auto;display:block}
+.rules{display:grid;gap:9px}
+.rule{background:var(--warnbg);border-left:4px solid var(--lava);border-radius:0 10px 10px 0;padding:10px 13px;font-size:14px}
+.rule b{color:#A34526}
+.rule .p{font-size:12.5px;color:#6E6558}
+.meds{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-top:14px}
+.meds h3{font-size:15px;margin-bottom:6px}
+.meds p{font-size:13.5px;color:#4d463c;padding:2px 0}
+.meds p b{color:var(--ink)}
+.phones{margin-top:14px}
+.phones td+td{font-size:13px;font-weight:700;color:var(--deep);white-space:nowrap}
+
+footer{padding:36px 0 46px;text-align:center}
+footer p{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10.5px;color:var(--ink2);letter-spacing:.08em;line-height:2}
+
+/* ---------- 桌面 ---------- */
+@media(min-width:720px){
+  .wrap{max-width:680px}
+  h1{font-size:54px}
+  .hero{padding-top:72px}
+  .stat b{font-size:26px}
+  .foods{grid-template-columns:repeat(3,1fr)}
+  .dnum{font-size:38px}
+  .apt b{font-size:28px}
+}
+
+/* ===== v2 视觉层 ===== */
+.tick{padding:2px 12px 0}
+.daybar{display:block;width:100%;height:auto}
+.cd{display:flex;gap:12px;align-items:stretch;background:#FFF7E8;border:1px solid #EAD3BC;
+    border-left:4px solid var(--lava);border-radius:12px;padding:12px 14px;margin:14px 0 10px}
+.cdl{text-align:center;padding-right:12px;border-right:1px dashed #E2D0B6;min-width:76px}
+.cdl b{display:block;font-size:30px;line-height:1;color:var(--lava);font-variant-numeric:tabular-nums}
+.cdl span{font-size:11px;color:var(--ink2)}
+.cdr{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.cdo b{color:#A34526;font-size:16px}
+.cdo i{display:block;font-style:normal;font-size:11.5px;color:var(--ink2);margin-top:1px}
+.cds{font-size:12.5px;color:var(--ink2)}
+.cds b{color:var(--deep)}
+.vizcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;
+         box-shadow:0 1px 2px rgba(38,34,28,.04)}
+.vizcard svg{display:block;width:100%;height:auto}
+.mapcard{padding:6px}
+.bkcard{padding:0;overflow:hidden}
+.bkhd{display:flex;align-items:center;gap:8px;padding:11px 14px;background:var(--well);
+      border-bottom:1px solid var(--line);font-size:14px}
+.bkhd span{margin-left:auto;font-family:Menlo,monospace;font-size:11.5px;color:var(--ink2)}
+.bkrow{display:flex;align-items:flex-start;gap:9px;padding:9px 14px;border-bottom:1px solid #F0E8D8;cursor:pointer}
+.bkrow:last-of-type{border-bottom:0}
+.bkbox{margin-top:3px;width:16px;height:16px;accent-color:var(--deep);flex:none}
+.bkmain{flex:1;min-width:0}
+.bkmain b{display:block;font-size:13.5px;font-weight:600;line-height:1.4}
+.bkmain i{font-style:normal;font-size:11.5px;color:var(--ink2)}
+.bkdue{text-align:right;flex:none;font-family:Menlo,monospace}
+.bkdue em{display:block;font-style:normal;font-size:11px;color:var(--ink2)}
+.bkdue s{text-decoration:none;font-size:10.5px;font-weight:700}
+.bkrow.over .bkdue s{color:#A34526}
+.bkrow.over{background:#FFF6F2}
+.bkrow.soon .bkdue s{color:#8A6D3B}
+.bkrow.ok .bkdue s{color:#3E8A7A}
+.bkrow.done{opacity:.5}
+.bkrow.done .bkmain b{text-decoration:line-through}
+.bknote{font-size:11px;color:var(--ink2);padding:9px 14px;background:var(--well)}
+
+/* ===== 一屏一天 · 横滑卡组 ===== */
+.deckwrap{margin:4px 0 18px}
+.deckhd{display:flex;align-items:baseline;gap:8px;margin-bottom:7px}
+.deckhd b{font-size:14px}
+.deckhd span{margin-left:auto;font-size:11.5px;color:var(--ink2);font-family:Menlo,monospace}
+.deck{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 0 9px;
+      -webkit-overflow-scrolling:touch;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.dc{flex:0 0 88%;max-width:392px;scroll-snap-align:center;background:var(--card);
+    border:1px solid var(--line);border-radius:14px;padding:12px 13px 10px;
+    box-shadow:0 1px 3px rgba(38,34,28,.06);display:flex;flex-direction:column}
+.dc header{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.dc header b{font-family:Menlo,monospace;font-size:15px;color:var(--lava)}
+.dc header em{font-style:normal;font-size:11.5px;color:var(--ink2);font-family:Menlo,monospace}
+.dc header i{font-style:normal;font-size:12.5px;font-weight:600}
+.dc header u{text-decoration:none;margin-left:auto;font-size:13px}
+.dct{font-size:12.5px;color:var(--ink2);margin:3px 0 1px;line-height:1.45}
+.dcbar{margin:1px -3px 3px}
+.dcl{list-style:none;flex:1}
+.dcl li{display:flex;gap:8px;padding:3.5px 0;font-size:13px;line-height:1.45;border-bottom:1px dashed #F1E9D9}
+.dcl li:last-child{border-bottom:0}
+.dcl time{flex:0 0 44px;font-family:Menlo,monospace;font-size:10.5px;color:var(--ink2);padding-top:2.5px}
+.dcf{display:flex;flex-direction:column;gap:1px;margin-top:6px;padding-top:7px;border-top:1px solid var(--line)}
+.dcf span{font-size:11.5px;color:var(--ink2)}
+.dcb{display:flex;align-items:center;margin-top:8px;min-height:20px}
+.dcw{font-size:11px;color:#A34526;background:var(--warnbg);border-radius:999px;padding:2px 8px}
+.dcgo{margin-left:auto;font-size:12px;color:var(--deep);font-weight:600}
+.dots{display:flex;gap:5px;justify-content:center;align-items:center}
+.dots i{width:5px;height:5px;border-radius:50%;background:#D6CAB2;transition:.18s}
+.dots i.on{background:var(--lava);width:15px;border-radius:3px}
+@media(min-width:760px){.dc{flex:0 0 47%}}
+@media(min-width:760px){.wrap{max-width:720px}}
+body{padding:14px 0 18px}
+.blk{max-width:680px;margin:0 auto}
+.blktag{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10px;letter-spacing:.16em;color:var(--ink2);padding:0 16px 6px}
+section{padding:0}
+</style>
+</head>
+<body>
+<div class="blk">
+<section id="safety"><div class="wrap">
+  <div class="sh"><em>08</em><h2>救命卡</h2><span>Read This Twice</span></div>
+  <p class="slead">整个行程围绕一条铁律排的——潜水和飞行/海拔的时间差。</p>
+
+  <div class="nofly">
+    <svg viewBox="0 0 360 96" aria-label="潜水后禁飞规则示意">
+      <rect x="8" y="22" width="88" height="46" rx="9" fill="#DCEDEE"/>
+      <text x="52" y="42" font-size="15" text-anchor="middle">🤿</text>
+      <text x="52" y="60" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0A5A62">最后一潜</text>
+      <line x1="104" y1="45" x2="248" y2="45" stroke="#C75B39" stroke-width="2" stroke-dasharray="6 4"/>
+      <polygon points="248,45 240,40 240,50" fill="#C75B39"/>
+      <text x="176" y="36" font-size="12" font-weight="800" text-anchor="middle" fill="#C75B39" font-family="Menlo,monospace">≥ 18-24h</text>
+      <text x="176" y="62" font-size="9.5" text-anchor="middle" fill="#6E6558">水肺才触发 · 浮潜不算</text>
+      <rect x="256" y="8" width="96" height="36" rx="9" fill="#FDF3E3"/>
+      <text x="278" y="31" font-size="13">✈</text>
+      <text x="314" y="31" font-size="10.5" font-weight="700" fill="#A34526">任何飞行</text>
+      <rect x="256" y="52" width="96" height="36" rx="9" fill="#FDF3E3"/>
+      <text x="278" y="75" font-size="13">⛰</text>
+      <text x="352" y="75" text-anchor="end" font-size="10.5" font-weight="700" fill="#A34526">300m+ 海拔</text>
+    </svg>
+  </div>
+
+  <div class="rules">
+    <div class="rule"><b>禁飞铁律：</b>多日重复潜水后 ≥18-24h 才能飞行或上 300m+ 海拔（巴图尔 1717m、天空之门 1175m、Kintamani 全域都超标）。<span class="p">本行程已按此排死：火山在潜水前（ 唯一窗口）→  只潜上午 →  只陆游+浮潜 → 船宿默认只浮潜。别临场加改。</span></div>
+    <div class="rule"><b>水：</b>天使浴池涨潮禁下水；Kelingking 下崖海滩只看不游（多起溺亡）。<span class="p">被离岸流卷走：不对抗、保持漂浮，沿平行海岸方向游出流区再回岸。只在有救生员+红黄旗海域游泳。</span></div>
+    <div class="rule"><b>科摩多：</b>看龙全程跟护林员、保持 5 米；水流强 SMB 必备；船上大部分海域无信号——登船前把船名+行程发给家人，确认船上有氧气瓶。</div>
+    <div class="rule"><b>猴子：</b>摘墨镜耳环、不喂食、不直视瞪眼（乌鲁瓦图最凶）。<span class="p">被抓咬：肥皂+流水冲 15 分钟，当天去 BIMC 打狂犬疫苗 PEP——狂犬病发病 100% 致死，不可拖。</span></div>
+    <div class="rule"><b>别骑摩托：</b>中国大陆驾照换不了摩托 IDP，无证被查罚款是小事——<b>所有旅行险潜水险直接拒赔</b>，重伤医疗费轻松超 $20,000。全程包车/Grab。</div>
+    <div class="rule"><b>钱与夜路：</b>ATM 只用银行网点内的；换钱认绿标 PVA 店自己重数。夜间结伴走亮路，酒吧饮料不离视线；包背身体内侧防飞车抢包。</div>
+  </div>
+
+  <div class="meds">
+    <h3>就医坐标（存进手机）</h3>
+    <p><b>BIMC Hospital Kuta</b> — 外国人医院 24h 急诊，机场 15 分钟（+62-361-761263）</p>
+    <p><b>BIMC Siloam Nusa Dua</b> — 覆盖乌鲁瓦图/金巴兰段（）</p>
+    <p><b>高压氧舱</b> — 登巴萨 Sanglah 医院；<b>拉布安巴焦 Siloam 有舱</b>（科摩多段最近的，关键信息）</p>
+    <p>图蓝本只有诊所级，重症后送登巴萨约 2.5-3h 车程——潜水计划保守执行</p>
+  </div>
+
+  <div class="phones btable"><table>
+    <thead><tr><th>应急电话</th><th>号码</th></tr></thead>
+    <tbody>
+      <tr><td>印尼统一紧急（类 911）</td><td>112</td></tr>
+      <tr><td>海上搜救 SAR</td><td>115</td></tr>
+      <tr><td>巴厘旅游警察</td><td>+62-361-759687</td></tr>
+      <tr><td>中国驻登巴萨总领馆（管巴厘+科摩多）</td><td>+62-361-239902</td></tr>
+      <tr><td>外交部领保热线 24h</td><td>+86-10-12308</td></tr>
+      <tr><td>DAN 潜水紧急热线 24h</td><td>+1-919-684-9111</td></tr>
+    </tbody>
+  </table></div>
+  <p class="bnote">塑封紧急卡⚠️ 手写一张纸质卡放钱包（切勿填进本网页、切勿上传/截图外发）：血型过敏史 / 护照号 / 紧急联系电话 / 保险与潜水会员号 / 各段酒店与船宿公司联系人 / 潜水证等级+最后潜水日期（供医生判断减压病）。</p>
+</div></section>
+</div>
+
+</body>
+</html>

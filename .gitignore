@@ -1,0 +1,22 @@
+# 运行时/系统产物
+__pycache__/
+*.pyc
+.DS_Store
+*.bak-*
+node_modules/
+
+# 用户隐私数据（运行时生成，绝不入仓）
+.travel_planner/
+preferences.json
+trips.json
+photo_cands.json
+photo_final.json
+*-report.html
+
+# 一次性行程工作目录（原始真实行程素材，绝不入仓）
+_trip/
+trips/
+
+# 生成的攻略 HTML（用户真实行程，本地交付，不入仓）
+/output/
+*.trip.html

@@ -1,0 +1,11 @@
+{
+  "name": "@ai-labs-claude-skills/travel-planner",
+  "version": "1.0.0",
+  "description": "Claude Agent Skill: personalized travel planner with preference memory + polished mobile HTML delivery",
+  "main": "index.js",
+  "files": [
+    "."
+  ],
+  "license": "MIT",
+  "author": "NealK6688"
+}
