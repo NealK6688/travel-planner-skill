@@ -4,6 +4,12 @@
 
 > 通用 LLM 给的是"标准攻略"。这个 skill 给的是**记得你偏好、且能做成杂志级单页**的攻略。
 
+| 封面 · 路线速览 | 约束时间轴 · 逐日行程 | 比价 · 每条链接生成时验过 |
+| :---: | :---: | :---: |
+| ![cover](docs/showcase/cover.webp) | ![timeline](docs/showcase/timeline.webp) | ![booking](docs/showcase/booking.webp) |
+
+*真实产出（印尼潜水 + 火山 14 天，示例已随仓库附带：`references/examples/indonesia-v2.html`）。每个目的地一套皮肤——换目的地时骨架复用、视觉重做，不套模板。*
+
 ## 它解决什么
 
 问 AI 规划旅行的三个通病：
@@ -87,4 +93,4 @@ scripts/
 
 ## License
 
-MIT
+MIT — 见 [LICENSE](LICENSE)。示例攻略（`references/examples/`）与文档随仓库同一许可。
