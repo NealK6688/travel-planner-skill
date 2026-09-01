@@ -68,14 +68,14 @@ scripts/
 
 ## 配置（环境变量，全部可选）
 
-| 变量 | 作用 | 缺省 |
-|---|---|---|
-| `TRAVEL_PLANNER_HOME` | 偏好/行程数据目录 | `~/.travel_planner/` |
-| `FEISHU_APP_ID` / `FEISHU_APP_SECRET` | 飞书发布凭据 | 读 `~/.feishu-cli/config.yaml` |
-| `FEISHU_BOX_COMPONENT_ID` | 妙笔BOX 组件 id（发飞书 HTML 必填） | — |
-| `FEISHU_OWNER_OPENID` | 文档授权对象 | 不额外授权 |
-| `FEISHU_BASE_URL` / `FEISHU_DOC_URL_PREFIX` | 换 larksuite/自建时改 | 飞书国内 |
-| `PUBLISH_FEISHU_BOX` / `TRAVEL_PUBLISHER_DIRS` | 单页发布器位置 | 无凭据即退回 HTML |
+| 变量                                           | 作用                                | 缺省                           |
+| ---------------------------------------------- | ----------------------------------- | ------------------------------ |
+| `TRAVEL_PLANNER_HOME`                          | 偏好/行程数据目录                   | `~/.travel_planner/`           |
+| `FEISHU_APP_ID` / `FEISHU_APP_SECRET`          | 飞书发布凭据                        | 读 `~/.feishu-cli/config.yaml` |
+| `FEISHU_BOX_COMPONENT_ID`                      | 妙笔BOX 组件 id（发飞书 HTML 必填） | —                              |
+| `FEISHU_OWNER_OPENID`                          | 文档授权对象                        | 不额外授权                     |
+| `FEISHU_BASE_URL` / `FEISHU_DOC_URL_PREFIX`    | 换 larksuite/自建时改               | 飞书国内                       |
+| `PUBLISH_FEISHU_BOX` / `TRAVEL_PUBLISHER_DIRS` | 单页发布器位置                      | 无凭据即退回 HTML              |
 
 **换交付平台**（Notion / 自建 CMS / 静态托管）：核心 HTML 生成与交付平台解耦，只需替换发布器。详见 `references/html-delivery.md`。
 

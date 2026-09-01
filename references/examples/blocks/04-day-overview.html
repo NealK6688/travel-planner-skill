@@ -1,338 +1,2819 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>印尼行程 · 逐日行程总览（一屏一天）</title>
-<style>
-:root{
-  --paper:#F7F2E9; --card:#FFFDF8; --ink:#26221C; --ink2:#6E6558;
-  --line:#E2D9C8; --lava:#C75B39; --deep:#1F5673; --warnbg:#FDF3E3; --well:#F1EADC;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font:16px/1.65 -apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.wrap{max-width:640px;margin:0 auto;padding:0 16px}
-b,strong{font-weight:700}
-button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
-[id]{scroll-margin-top:64px}
-/* 地点色系统 */
-.loc-jkt{--loc:#8B8578;--loct:#EEECE8;--locd:#5E594E}
-.loc-ubu{--loc:#C75B39;--loct:#F7E4DC;--locd:#A34526}
-.loc-div{--loc:#0E7C86;--loct:#DCEDEE;--locd:#0A5A62}
-.loc-pen{--loc:#3E8E5A;--loct:#E0EEE5;--locd:#2C6B42}
-.loc-kmd{--loc:#1F5673;--loct:#DEE7EC;--locd:#17435B}
-.loc-ulu{--loc:#D98E32;--loct:#F9EBD8;--locd:#A4661B}
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>印尼行程 · 逐日行程总览（一屏一天）</title>
+    <style>
+      :root {
+        --paper: #f7f2e9;
+        --card: #fffdf8;
+        --ink: #26221c;
+        --ink2: #6e6558;
+        --line: #e2d9c8;
+        --lava: #c75b39;
+        --deep: #1f5673;
+        --warnbg: #fdf3e3;
+        --well: #f1eadc;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          16px/1.65 -apple-system,
+          'PingFang SC',
+          'Noto Sans CJK SC',
+          'Microsoft YaHei',
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      .wrap {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+      b,
+      strong {
+        font-weight: 700;
+      }
+      button {
+        font: inherit;
+        border: 0;
+        background: none;
+        cursor: pointer;
+        color: inherit;
+      }
+      [id] {
+        scroll-margin-top: 64px;
+      }
+      /* 地点色系统 */
+      .loc-jkt {
+        --loc: #8b8578;
+        --loct: #eeece8;
+        --locd: #5e594e;
+      }
+      .loc-ubu {
+        --loc: #c75b39;
+        --loct: #f7e4dc;
+        --locd: #a34526;
+      }
+      .loc-div {
+        --loc: #0e7c86;
+        --loct: #dcedee;
+        --locd: #0a5a62;
+      }
+      .loc-pen {
+        --loc: #3e8e5a;
+        --loct: #e0eee5;
+        --locd: #2c6b42;
+      }
+      .loc-kmd {
+        --loc: #1f5673;
+        --loct: #dee7ec;
+        --locd: #17435b;
+      }
+      .loc-ulu {
+        --loc: #d98e32;
+        --loct: #f9ebd8;
+        --locd: #a4661b;
+      }
 
-/* ---------- Hero ---------- */
-.hero{position:relative;padding:52px 0 34px;overflow:hidden}
-.hero .deco{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;pointer-events:none}
-.kicker{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;letter-spacing:.22em;color:var(--lava);text-transform:uppercase;margin-bottom:14px}
-h1{font-size:38px;line-height:1.18;font-weight:800;letter-spacing:.01em}
-h1 em{font-style:normal;color:var(--lava)}
-.hsub{margin-top:14px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12.5px;color:var(--ink2);letter-spacing:.05em}
-.htag{margin-top:10px;font-size:14.5px;color:var(--ink2)}
-.htag b{color:var(--ink)}
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative;
+        padding: 52px 0 34px;
+        overflow: hidden;
+      }
+      .hero .deco {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: auto;
+        pointer-events: none;
+      }
+      .kicker {
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 12px;
+        letter-spacing: 0.22em;
+        color: var(--lava);
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+      h1 {
+        font-size: 38px;
+        line-height: 1.18;
+        font-weight: 800;
+        letter-spacing: 0.01em;
+      }
+      h1 em {
+        font-style: normal;
+        color: var(--lava);
+      }
+      .hsub {
+        margin-top: 14px;
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 12.5px;
+        color: var(--ink2);
+        letter-spacing: 0.05em;
+      }
+      .htag {
+        margin-top: 10px;
+        font-size: 14.5px;
+        color: var(--ink2);
+      }
+      .htag b {
+        color: var(--ink);
+      }
 
-/* 登机牌 */
-.pass{position:relative;margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:12px;display:flex;overflow:hidden;box-shadow:0 2px 10px rgba(38,34,28,.05)}
-.pass-main{flex:1;padding:14px 16px;min-width:0}
-.pass-label{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
-.leg{display:flex;align-items:center;gap:10px;padding:10px 0}
-.leg+.leg{border-top:2px dashed var(--line)}
-.apt{min-width:62px}
-.apt b{display:block;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:23px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
-.apt span{font-size:11px;color:var(--ink2);white-space:nowrap}
-.apt.r{text-align:right}
-.fl{flex:1;text-align:center;min-width:0}
-.fl .fno{display:block;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10px;color:var(--ink2);letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fl .rail{position:relative;border-top:2px dashed var(--line);margin:8px 4px}
-.fl .rail i{position:absolute;left:50%;top:-11px;transform:translateX(-50%);font-style:normal;font-size:13px;background:var(--card);padding:0 4px}
-.fl .fdt{display:block;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10px;color:var(--lava);letter-spacing:.06em}
-.pass-stub{width:54px;border-left:2px dashed var(--line);position:relative;display:flex;align-items:center;justify-content:center}
-.pass-stub::before,.pass-stub::after{content:'';position:absolute;left:-9px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:1px solid var(--line)}
-.pass-stub::before{top:-9px}.pass-stub::after{bottom:-9px}
-.stub-in{display:flex;flex-direction:column;align-items:center;gap:8px}
-.barcode{width:24px;height:70px;background:repeating-linear-gradient(180deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 10px);opacity:.75}
-.stub-txt{writing-mode:vertical-rl;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:9px;letter-spacing:.2em;color:var(--ink2)}
+      /* 登机牌 */
+      .pass {
+        position: relative;
+        margin-top: 26px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        display: flex;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(38, 34, 28, 0.05);
+      }
+      .pass-main {
+        flex: 1;
+        padding: 14px 16px;
+        min-width: 0;
+      }
+      .pass-label {
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink2);
+      }
+      .leg {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 0;
+      }
+      .leg + .leg {
+        border-top: 2px dashed var(--line);
+      }
+      .apt {
+        min-width: 62px;
+      }
+      .apt b {
+        display: block;
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 23px;
+        letter-spacing: 0.02em;
+        font-variant-numeric: tabular-nums;
+      }
+      .apt span {
+        font-size: 11px;
+        color: var(--ink2);
+        white-space: nowrap;
+      }
+      .apt.r {
+        text-align: right;
+      }
+      .fl {
+        flex: 1;
+        text-align: center;
+        min-width: 0;
+      }
+      .fl .fno {
+        display: block;
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 10px;
+        color: var(--ink2);
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .fl .rail {
+        position: relative;
+        border-top: 2px dashed var(--line);
+        margin: 8px 4px;
+      }
+      .fl .rail i {
+        position: absolute;
+        left: 50%;
+        top: -11px;
+        transform: translateX(-50%);
+        font-style: normal;
+        font-size: 13px;
+        background: var(--card);
+        padding: 0 4px;
+      }
+      .fl .fdt {
+        display: block;
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 10px;
+        color: var(--lava);
+        letter-spacing: 0.06em;
+      }
+      .pass-stub {
+        width: 54px;
+        border-left: 2px dashed var(--line);
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .pass-stub::before,
+      .pass-stub::after {
+        content: '';
+        position: absolute;
+        left: -9px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--paper);
+        border: 1px solid var(--line);
+      }
+      .pass-stub::before {
+        top: -9px;
+      }
+      .pass-stub::after {
+        bottom: -9px;
+      }
+      .stub-in {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+      .barcode {
+        width: 24px;
+        height: 70px;
+        background: repeating-linear-gradient(
+          180deg,
+          var(--ink) 0 2px,
+          transparent 2px 5px,
+          var(--ink) 5px 6px,
+          transparent 6px 10px
+        );
+        opacity: 0.75;
+      }
+      .stub-txt {
+        writing-mode: vertical-rl;
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 9px;
+        letter-spacing: 0.2em;
+        color: var(--ink2);
+      }
 
-/* ---------- sticky nav ---------- */
-.nav{position:sticky;top:0;z-index:60;background:var(--paper);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;gap:2px;overflow-x:auto;-webkit-overflow-scrolling:touch}
-.nav button{flex:0 0 auto;padding:13px 10px;font-size:14px;font-weight:600;color:var(--ink2);border-bottom:3px solid transparent;white-space:nowrap}
-.nav button:active,.nav button:hover{color:var(--lava);border-bottom-color:var(--lava)}
+      /* ---------- sticky nav ---------- */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 60;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav .wrap {
+        display: flex;
+        gap: 2px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .nav button {
+        flex: 0 0 auto;
+        padding: 13px 10px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink2);
+        border-bottom: 3px solid transparent;
+        white-space: nowrap;
+      }
+      .nav button:active,
+      .nav button:hover {
+        color: var(--lava);
+        border-bottom-color: var(--lava);
+      }
 
-/* ---------- 区块标题 ---------- */
-section{padding:44px 0 8px}
-.mapbox{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
-.mapscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.mapscroll svg{display:block;width:100%;height:auto}
-.maphint{font-size:11px;color:var(--ink2);padding:8px 12px;border-top:1px dashed var(--line);font-family:ui-monospace,"SF Mono",Menlo,monospace}
-/* 景点实拍 */
-.shots{display:flex;gap:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 2px;padding-bottom:6px;scroll-snap-type:x mandatory}
-.shots::-webkit-scrollbar{height:5px}.shots::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
-.shots figure{flex:0 0 74%;max-width:290px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.shots.one figure{flex:1 1 100%;max-width:none}
-.shots img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:var(--well)}
-.shots figcaption{padding:7px 9px 8px}
-.shots figcaption b{display:block;font-size:12.5px;line-height:1.35}
-.shots figcaption i{display:block;font-style:normal;font-size:11px;color:var(--ink2);margin-top:2px}
-.shots figcaption s{display:block;text-decoration:none;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:9px;color:#9A9184;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* 预订链接 */
-.bkl{margin-top:9px;border-top:1px dashed var(--line);padding-top:8px;display:flex;flex-direction:column;gap:6px}
-.bkl-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;font-size:12.5px}
-.bkl-row>b{font-weight:700}
-.bkl-row .tier{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:9.5px;color:#fff;background:var(--loc,#8B8578);border-radius:4px;padding:1px 5px}
-.bkl-row .pr{color:var(--ink2);font-size:11.5px;margin-right:2px}
-.bkl a{font-size:11.5px;border:1px solid var(--line);border-radius:5px;padding:2px 7px;color:var(--deep);background:var(--card);white-space:nowrap;text-decoration:none}
-.bkl a:hover{border-color:var(--deep)}
-.bkl a.off{color:var(--lava);font-weight:700}
-.bkl-foot{font-size:11px;color:var(--ink2);margin-top:2px}
-.bkl-row .nt{flex:1 0 100%;font-size:11px;color:var(--lava);margin-top:1px}
-.sh{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
-.sh em{font:italic 700 30px Georgia,"Times New Roman",serif;color:var(--lava);line-height:1}
-.sh h2{font-size:22px;font-weight:800}
-.sh span{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10px;letter-spacing:.18em;color:var(--ink2);text-transform:uppercase}
-.slead{font-size:14px;color:var(--ink2);margin-bottom:18px}
+      /* ---------- 区块标题 ---------- */
+      section {
+        padding: 44px 0 8px;
+      }
+      .mapbox {
+        margin-top: 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--card);
+        overflow: hidden;
+      }
+      .mapscroll {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .mapscroll svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .maphint {
+        font-size: 11px;
+        color: var(--ink2);
+        padding: 8px 12px;
+        border-top: 1px dashed var(--line);
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+      }
+      /* 景点实拍 */
+      .shots {
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin: 12px 0 2px;
+        padding-bottom: 6px;
+        scroll-snap-type: x mandatory;
+      }
+      .shots::-webkit-scrollbar {
+        height: 5px;
+      }
+      .shots::-webkit-scrollbar-thumb {
+        background: var(--line);
+        border-radius: 3px;
+      }
+      .shots figure {
+        flex: 0 0 74%;
+        max-width: 290px;
+        scroll-snap-align: start;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .shots.one figure {
+        flex: 1 1 100%;
+        max-width: none;
+      }
+      .shots img {
+        width: 100%;
+        display: block;
+        aspect-ratio: 16/9;
+        object-fit: cover;
+        background: var(--well);
+      }
+      .shots figcaption {
+        padding: 7px 9px 8px;
+      }
+      .shots figcaption b {
+        display: block;
+        font-size: 12.5px;
+        line-height: 1.35;
+      }
+      .shots figcaption i {
+        display: block;
+        font-style: normal;
+        font-size: 11px;
+        color: var(--ink2);
+        margin-top: 2px;
+      }
+      .shots figcaption s {
+        display: block;
+        text-decoration: none;
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 9px;
+        color: #9a9184;
+        margin-top: 5px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      /* 预订链接 */
+      .bkl {
+        margin-top: 9px;
+        border-top: 1px dashed var(--line);
+        padding-top: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .bkl-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 6px;
+        font-size: 12.5px;
+      }
+      .bkl-row > b {
+        font-weight: 700;
+      }
+      .bkl-row .tier {
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 9.5px;
+        color: #fff;
+        background: var(--loc, #8b8578);
+        border-radius: 4px;
+        padding: 1px 5px;
+      }
+      .bkl-row .pr {
+        color: var(--ink2);
+        font-size: 11.5px;
+        margin-right: 2px;
+      }
+      .bkl a {
+        font-size: 11.5px;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        padding: 2px 7px;
+        color: var(--deep);
+        background: var(--card);
+        white-space: nowrap;
+        text-decoration: none;
+      }
+      .bkl a:hover {
+        border-color: var(--deep);
+      }
+      .bkl a.off {
+        color: var(--lava);
+        font-weight: 700;
+      }
+      .bkl-foot {
+        font-size: 11px;
+        color: var(--ink2);
+        margin-top: 2px;
+      }
+      .bkl-row .nt {
+        flex: 1 0 100%;
+        font-size: 11px;
+        color: var(--lava);
+        margin-top: 1px;
+      }
+      .sh {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        margin-bottom: 6px;
+      }
+      .sh em {
+        font:
+          italic 700 30px Georgia,
+          'Times New Roman',
+          serif;
+        color: var(--lava);
+        line-height: 1;
+      }
+      .sh h2 {
+        font-size: 22px;
+        font-weight: 800;
+      }
+      .sh span {
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 10px;
+        letter-spacing: 0.18em;
+        color: var(--ink2);
+        text-transform: uppercase;
+      }
+      .slead {
+        font-size: 14px;
+        color: var(--ink2);
+        margin-bottom: 18px;
+      }
 
-/* ---------- 速览 ---------- */
-.route{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 4px 2px;margin-bottom:14px}
-.route svg{width:100%;height:auto;display:block}
-.stats{display:flex;gap:8px;margin-bottom:14px}
-.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 4px;text-align:center;min-width:0}
-.stat b{display:block;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:20px;font-variant-numeric:tabular-nums;color:var(--deep)}
-.stat span{font-size:10.5px;color:var(--ink2);white-space:nowrap}
-.chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:2px 0 10px}
-.chip{scroll-snap-align:start;flex:0 0 auto;background:var(--loct);color:var(--locd);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;line-height:1.35;text-align:left;min-height:44px}
-.chip b{display:block;font-size:12px}
+      /* ---------- 速览 ---------- */
+      .route {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 10px 4px 2px;
+        margin-bottom: 14px;
+      }
+      .route svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .stats {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .stat {
+        flex: 1;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 4px;
+        text-align: center;
+        min-width: 0;
+      }
+      .stat b {
+        display: block;
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 20px;
+        font-variant-numeric: tabular-nums;
+        color: var(--deep);
+      }
+      .stat span {
+        font-size: 10.5px;
+        color: var(--ink2);
+        white-space: nowrap;
+      }
+      .chips {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding: 2px 0 10px;
+      }
+      .chip {
+        scroll-snap-align: start;
+        flex: 0 0 auto;
+        background: var(--loct);
+        color: var(--locd);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 7px 10px;
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 12px;
+        line-height: 1.35;
+        text-align: left;
+        min-height: 44px;
+      }
+      .chip b {
+        display: block;
+        font-size: 12px;
+      }
 
-/* ---------- 逐日 ---------- */
-.tl{position:relative;margin-left:7px;border-left:2px dashed var(--line);padding-left:14px}
-.day{position:relative;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--loc);border-radius:12px;overflow:hidden;box-shadow:0 1px 6px rgba(38,34,28,.04)}
-.day::before{content:'';position:absolute;left:-25px;top:24px;width:12px;height:12px;border-radius:50%;background:var(--loc);border:2px solid var(--paper);z-index:1}
-.dhead{display:flex;align-items:baseline;gap:9px;padding:14px 14px 2px;flex-wrap:wrap}
-.dnum{font:italic 700 30px Georgia,"Times New Roman",serif;color:var(--loc);line-height:1}
-.ddate{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11.5px;color:var(--ink2);letter-spacing:.04em}
-.dchip{background:var(--loct);color:var(--locd);font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
-.dmode{margin-left:auto;font-size:14px;letter-spacing:2px}
-.dtheme{padding:4px 14px 12px;font-size:16px;font-weight:700}
-.tick{position:relative;border-top:2px dashed var(--line)}
-.tick::before,.tick::after{content:'';position:absolute;top:-8px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:1px solid var(--line)}
-.tick::before{left:-12px}.tick::after{right:-12px}
-.dbody{padding:12px 14px 14px}
-.tr{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:4.5px 0;font-size:14.5px}
-.tr time{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink2);padding-top:3px;font-variant-numeric:tabular-nums}
-.tr .sub{color:var(--ink2);font-size:13px}
-.dsplit{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11px;letter-spacing:.1em;color:var(--locd);background:var(--loct);display:inline-block;padding:1px 8px;border-radius:4px;margin:8px 0 2px}
-.dmeta{background:var(--well);border-radius:8px;padding:9px 12px;font-size:13.5px;margin-top:10px;display:grid;gap:5px}
-.dmeta p{display:grid;grid-template-columns:24px 1fr;gap:6px}
-.tg{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10px;font-weight:700;padding:2px 0;border-radius:4px;text-align:center;align-self:start;margin-top:3px}
-.tg.st{background:#E5E2DB;color:#5E594E}
-.tg.ea{background:#F3E3CB;color:#A4661B}
-.warn{background:var(--warnbg);border-left:3px solid var(--lava);padding:8px 12px;border-radius:0 8px 8px 0;font-size:13.5px;margin-top:10px}
-.warn b{color:#A34526}
-.day details{background:var(--well);border-radius:8px;padding:9px 12px;margin-top:10px;font-size:13.5px}
-.day summary{list-style:none;cursor:pointer;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;color:var(--deep);letter-spacing:.05em}
-.day summary::-webkit-details-marker{display:none}
-.day summary::before{content:'▸ ';color:var(--lava)}
-.day details[open] summary::before{content:'▾ '}
-.day details ul{list-style:none;margin-top:8px}
-.day details li{padding:3px 0 3px 14px;position:relative;color:#4d463c}
-.day details li::before{content:'·';position:absolute;left:2px;color:var(--lava);font-weight:800}
-.alt{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10px;font-weight:700;background:#E7E0F0;color:#5B4A82;padding:1px 5px;border-radius:3px;margin-right:4px}
-/* 交通 connector */
-.conn{display:flex;justify-content:flex-start;padding:12px 0 12px 4px}
-.conn span{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11.5px;color:var(--ink2);background:var(--paper);border:1px dashed var(--line);border-radius:999px;padding:5px 13px}
-.gap{height:14px}
-/* 高光卡 */
-.star .banner{display:block;width:100%;height:auto}
-.starlab{position:absolute;top:10px;right:12px;z-index:2;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10px;letter-spacing:.14em;background:var(--ink);color:#F7F2E9;padding:4px 10px;border-radius:999px;opacity:.92}
+      /* ---------- 逐日 ---------- */
+      .tl {
+        position: relative;
+        margin-left: 7px;
+        border-left: 2px dashed var(--line);
+        padding-left: 14px;
+      }
+      .day {
+        position: relative;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--loc);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 1px 6px rgba(38, 34, 28, 0.04);
+      }
+      .day::before {
+        content: '';
+        position: absolute;
+        left: -25px;
+        top: 24px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--loc);
+        border: 2px solid var(--paper);
+        z-index: 1;
+      }
+      .dhead {
+        display: flex;
+        align-items: baseline;
+        gap: 9px;
+        padding: 14px 14px 2px;
+        flex-wrap: wrap;
+      }
+      .dnum {
+        font:
+          italic 700 30px Georgia,
+          'Times New Roman',
+          serif;
+        color: var(--loc);
+        line-height: 1;
+      }
+      .ddate {
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 11.5px;
+        color: var(--ink2);
+        letter-spacing: 0.04em;
+      }
+      .dchip {
+        background: var(--loct);
+        color: var(--locd);
+        font-size: 12px;
+        font-weight: 700;
+        padding: 2px 9px;
+        border-radius: 999px;
+      }
+      .dmode {
+        margin-left: auto;
+        font-size: 14px;
+        letter-spacing: 2px;
+      }
+      .dtheme {
+        padding: 4px 14px 12px;
+        font-size: 16px;
+        font-weight: 700;
+      }
+      .tick {
+        position: relative;
+        border-top: 2px dashed var(--line);
+      }
+      .tick::before,
+      .tick::after {
+        content: '';
+        position: absolute;
+        top: -8px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--paper);
+        border: 1px solid var(--line);
+      }
+      .tick::before {
+        left: -12px;
+      }
+      .tick::after {
+        right: -12px;
+      }
+      .dbody {
+        padding: 12px 14px 14px;
+      }
+      .tr {
+        display: grid;
+        grid-template-columns: 52px 1fr;
+        gap: 8px;
+        padding: 4.5px 0;
+        font-size: 14.5px;
+      }
+      .tr time {
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 11px;
+        color: var(--ink2);
+        padding-top: 3px;
+        font-variant-numeric: tabular-nums;
+      }
+      .tr .sub {
+        color: var(--ink2);
+        font-size: 13px;
+      }
+      .dsplit {
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        color: var(--locd);
+        background: var(--loct);
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 4px;
+        margin: 8px 0 2px;
+      }
+      .dmeta {
+        background: var(--well);
+        border-radius: 8px;
+        padding: 9px 12px;
+        font-size: 13.5px;
+        margin-top: 10px;
+        display: grid;
+        gap: 5px;
+      }
+      .dmeta p {
+        display: grid;
+        grid-template-columns: 24px 1fr;
+        gap: 6px;
+      }
+      .tg {
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 0;
+        border-radius: 4px;
+        text-align: center;
+        align-self: start;
+        margin-top: 3px;
+      }
+      .tg.st {
+        background: #e5e2db;
+        color: #5e594e;
+      }
+      .tg.ea {
+        background: #f3e3cb;
+        color: #a4661b;
+      }
+      .warn {
+        background: var(--warnbg);
+        border-left: 3px solid var(--lava);
+        padding: 8px 12px;
+        border-radius: 0 8px 8px 0;
+        font-size: 13.5px;
+        margin-top: 10px;
+      }
+      .warn b {
+        color: #a34526;
+      }
+      .day details {
+        background: var(--well);
+        border-radius: 8px;
+        padding: 9px 12px;
+        margin-top: 10px;
+        font-size: 13.5px;
+      }
+      .day summary {
+        list-style: none;
+        cursor: pointer;
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 12px;
+        color: var(--deep);
+        letter-spacing: 0.05em;
+      }
+      .day summary::-webkit-details-marker {
+        display: none;
+      }
+      .day summary::before {
+        content: '▸ ';
+        color: var(--lava);
+      }
+      .day details[open] summary::before {
+        content: '▾ ';
+      }
+      .day details ul {
+        list-style: none;
+        margin-top: 8px;
+      }
+      .day details li {
+        padding: 3px 0 3px 14px;
+        position: relative;
+        color: #4d463c;
+      }
+      .day details li::before {
+        content: '·';
+        position: absolute;
+        left: 2px;
+        color: var(--lava);
+        font-weight: 800;
+      }
+      .alt {
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 10px;
+        font-weight: 700;
+        background: #e7e0f0;
+        color: #5b4a82;
+        padding: 1px 5px;
+        border-radius: 3px;
+        margin-right: 4px;
+      }
+      /* 交通 connector */
+      .conn {
+        display: flex;
+        justify-content: flex-start;
+        padding: 12px 0 12px 4px;
+      }
+      .conn span {
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 11.5px;
+        color: var(--ink2);
+        background: var(--paper);
+        border: 1px dashed var(--line);
+        border-radius: 999px;
+        padding: 5px 13px;
+      }
+      .gap {
+        height: 14px;
+      }
+      /* 高光卡 */
+      .star .banner {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .starlab {
+        position: absolute;
+        top: 10px;
+        right: 12px;
+        z-index: 2;
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        background: var(--ink);
+        color: #f7f2e9;
+        padding: 4px 10px;
+        border-radius: 999px;
+        opacity: 0.92;
+      }
 
-/* ---------- 行前 ---------- */
-.phase{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
-.ph{display:flex;align-items:center;gap:10px;padding:11px 14px;background:var(--well);border-bottom:1px solid var(--line)}
-.ph b{font-size:15px}
-.ph .hot{margin-left:auto;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10.5px;color:var(--lava);font-weight:700;text-align:right}
-.ck{list-style:none;padding:8px 14px 12px}
-.ck li{position:relative;padding:6px 0 6px 26px;font-size:14px}
-.ck li::before{content:'';position:absolute;left:0;top:10px;width:13px;height:13px;border:2px solid var(--deep);border-radius:4px;opacity:.55}
-.ck li .p{color:var(--ink2);font-size:13px}
-.packs{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px 14px}
-.packs span{font-size:12.5px;background:var(--well);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
-.packs span.no{background:var(--warnbg);color:#A34526;border-color:#EAD3BC}
-/* 住宿清单 */
-.stay{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin-bottom:9px;border-left:4px solid var(--loc)}
-.stay-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:3px}
-.stay-h b{font-size:15px}
-.stay-h em{font-style:normal;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink2)}
-.lock{margin-left:auto;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10.5px;font-weight:700;color:var(--lava);white-space:nowrap}
-.stay p{font-size:13px;color:var(--ink2)}
-.stay p b{color:var(--ink);font-weight:600}
+      /* ---------- 行前 ---------- */
+      .phase {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        margin-bottom: 12px;
+        overflow: hidden;
+      }
+      .ph {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 14px;
+        background: var(--well);
+        border-bottom: 1px solid var(--line);
+      }
+      .ph b {
+        font-size: 15px;
+      }
+      .ph .hot {
+        margin-left: auto;
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 10.5px;
+        color: var(--lava);
+        font-weight: 700;
+        text-align: right;
+      }
+      .ck {
+        list-style: none;
+        padding: 8px 14px 12px;
+      }
+      .ck li {
+        position: relative;
+        padding: 6px 0 6px 26px;
+        font-size: 14px;
+      }
+      .ck li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 10px;
+        width: 13px;
+        height: 13px;
+        border: 2px solid var(--deep);
+        border-radius: 4px;
+        opacity: 0.55;
+      }
+      .ck li .p {
+        color: var(--ink2);
+        font-size: 13px;
+      }
+      .packs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 12px 14px 14px;
+      }
+      .packs span {
+        font-size: 12.5px;
+        background: var(--well);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 4px 10px;
+      }
+      .packs span.no {
+        background: var(--warnbg);
+        color: #a34526;
+        border-color: #ead3bc;
+      }
+      /* 住宿清单 */
+      .stay {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 11px 14px;
+        margin-bottom: 9px;
+        border-left: 4px solid var(--loc);
+      }
+      .stay-h {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 3px;
+      }
+      .stay-h b {
+        font-size: 15px;
+      }
+      .stay-h em {
+        font-style: normal;
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 11px;
+        color: var(--ink2);
+      }
+      .lock {
+        margin-left: auto;
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 10.5px;
+        font-weight: 700;
+        color: var(--lava);
+        white-space: nowrap;
+      }
+      .stay p {
+        font-size: 13px;
+        color: var(--ink2);
+      }
+      .stay p b {
+        color: var(--ink);
+        font-weight: 600;
+      }
 
-/* ---------- 美食 ---------- */
-.foods{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:16px}
-.food{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
-.food b{display:block;font-size:14.5px}
-.food i{font-style:normal;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11px;color:var(--lava);font-variant-numeric:tabular-nums}
-.food p{font-size:12px;color:var(--ink2);line-height:1.5;margin-top:2px}
-.tipbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:12px}
-.tipbox h3{font-size:15px;margin-bottom:7px}
-.tipbox ol,.tipbox ul{padding-left:18px;font-size:13.5px;color:#4d463c}
-.tipbox li{padding:2.5px 0}
-.tipbox li b{color:var(--ink)}
+      /* ---------- 美食 ---------- */
+      .foods {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+        margin-bottom: 16px;
+      }
+      .food {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 12px;
+        min-width: 0;
+      }
+      .food b {
+        display: block;
+        font-size: 14.5px;
+      }
+      .food i {
+        font-style: normal;
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 11px;
+        color: var(--lava);
+        font-variant-numeric: tabular-nums;
+      }
+      .food p {
+        font-size: 12px;
+        color: var(--ink2);
+        line-height: 1.5;
+        margin-top: 2px;
+      }
+      .tipbox {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 13px 16px;
+        margin-bottom: 12px;
+      }
+      .tipbox h3 {
+        font-size: 15px;
+        margin-bottom: 7px;
+      }
+      .tipbox ol,
+      .tipbox ul {
+        padding-left: 18px;
+        font-size: 13.5px;
+        color: #4d463c;
+      }
+      .tipbox li {
+        padding: 2.5px 0;
+      }
+      .tipbox li b {
+        color: var(--ink);
+      }
 
-/* ---------- 预算 ---------- */
-.btable{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th{background:var(--well);text-align:left;padding:9px 10px;font-size:12px;font-family:ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.03em;color:var(--ink2)}
-td{padding:8px 10px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;vertical-align:top}
-td:first-child{color:var(--ink);font-weight:600}
-td+td,th+th{text-align:right;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px}
-tbody tr:nth-child(even) td{background:#FBF7EE}
-.totals{display:grid;gap:9px;margin-top:12px}
-.total{display:flex;align-items:baseline;gap:10px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--deep);border-radius:10px;padding:11px 14px}
-.total.hotb{border-left-color:var(--lava)}
-.total b{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:17px;margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
-.total span{font-size:14px}
-.bnote{font-size:12.5px;color:var(--ink2);margin-top:10px}
+      /* ---------- 预算 ---------- */
+      .btable {
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: var(--card);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13.5px;
+      }
+      th {
+        background: var(--well);
+        text-align: left;
+        padding: 9px 10px;
+        font-size: 12px;
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        letter-spacing: 0.03em;
+        color: var(--ink2);
+      }
+      td {
+        padding: 8px 10px;
+        border-top: 1px solid var(--line);
+        font-variant-numeric: tabular-nums;
+        vertical-align: top;
+      }
+      td:first-child {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      td + td,
+      th + th {
+        text-align: right;
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 12px;
+      }
+      tbody tr:nth-child(even) td {
+        background: #fbf7ee;
+      }
+      .totals {
+        display: grid;
+        gap: 9px;
+        margin-top: 12px;
+      }
+      .total {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--deep);
+        border-radius: 10px;
+        padding: 11px 14px;
+      }
+      .total.hotb {
+        border-left-color: var(--lava);
+      }
+      .total b {
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 17px;
+        margin-left: auto;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .total span {
+        font-size: 14px;
+      }
+      .bnote {
+        font-size: 12.5px;
+        color: var(--ink2);
+        margin-top: 10px;
+      }
 
-/* ---------- 救命卡 ---------- */
-.nofly{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 8px 6px;margin-bottom:14px}
-.nofly svg{width:100%;height:auto;display:block}
-.rules{display:grid;gap:9px}
-.rule{background:var(--warnbg);border-left:4px solid var(--lava);border-radius:0 10px 10px 0;padding:10px 13px;font-size:14px}
-.rule b{color:#A34526}
-.rule .p{font-size:12.5px;color:#6E6558}
-.meds{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-top:14px}
-.meds h3{font-size:15px;margin-bottom:6px}
-.meds p{font-size:13.5px;color:#4d463c;padding:2px 0}
-.meds p b{color:var(--ink)}
-.phones{margin-top:14px}
-.phones td+td{font-size:13px;font-weight:700;color:var(--deep);white-space:nowrap}
+      /* ---------- 救命卡 ---------- */
+      .nofly {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 8px 6px;
+        margin-bottom: 14px;
+      }
+      .nofly svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .rules {
+        display: grid;
+        gap: 9px;
+      }
+      .rule {
+        background: var(--warnbg);
+        border-left: 4px solid var(--lava);
+        border-radius: 0 10px 10px 0;
+        padding: 10px 13px;
+        font-size: 14px;
+      }
+      .rule b {
+        color: #a34526;
+      }
+      .rule .p {
+        font-size: 12.5px;
+        color: #6e6558;
+      }
+      .meds {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 13px 16px;
+        margin-top: 14px;
+      }
+      .meds h3 {
+        font-size: 15px;
+        margin-bottom: 6px;
+      }
+      .meds p {
+        font-size: 13.5px;
+        color: #4d463c;
+        padding: 2px 0;
+      }
+      .meds p b {
+        color: var(--ink);
+      }
+      .phones {
+        margin-top: 14px;
+      }
+      .phones td + td {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--deep);
+        white-space: nowrap;
+      }
 
-footer{padding:36px 0 46px;text-align:center}
-footer p{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10.5px;color:var(--ink2);letter-spacing:.08em;line-height:2}
+      footer {
+        padding: 36px 0 46px;
+        text-align: center;
+      }
+      footer p {
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 10.5px;
+        color: var(--ink2);
+        letter-spacing: 0.08em;
+        line-height: 2;
+      }
 
-/* ---------- 桌面 ---------- */
-@media(min-width:720px){
-  .wrap{max-width:680px}
-  h1{font-size:54px}
-  .hero{padding-top:72px}
-  .stat b{font-size:26px}
-  .foods{grid-template-columns:repeat(3,1fr)}
-  .dnum{font-size:38px}
-  .apt b{font-size:28px}
-}
+      /* ---------- 桌面 ---------- */
+      @media (min-width: 720px) {
+        .wrap {
+          max-width: 680px;
+        }
+        h1 {
+          font-size: 54px;
+        }
+        .hero {
+          padding-top: 72px;
+        }
+        .stat b {
+          font-size: 26px;
+        }
+        .foods {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .dnum {
+          font-size: 38px;
+        }
+        .apt b {
+          font-size: 28px;
+        }
+      }
 
-/* ===== v2 视觉层 ===== */
-.tick{padding:2px 12px 0}
-.daybar{display:block;width:100%;height:auto}
-.cd{display:flex;gap:12px;align-items:stretch;background:#FFF7E8;border:1px solid #EAD3BC;
-    border-left:4px solid var(--lava);border-radius:12px;padding:12px 14px;margin:14px 0 10px}
-.cdl{text-align:center;padding-right:12px;border-right:1px dashed #E2D0B6;min-width:76px}
-.cdl b{display:block;font-size:30px;line-height:1;color:var(--lava);font-variant-numeric:tabular-nums}
-.cdl span{font-size:11px;color:var(--ink2)}
-.cdr{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px}
-.cdo b{color:#A34526;font-size:16px}
-.cdo i{display:block;font-style:normal;font-size:11.5px;color:var(--ink2);margin-top:1px}
-.cds{font-size:12.5px;color:var(--ink2)}
-.cds b{color:var(--deep)}
-.vizcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;
-         box-shadow:0 1px 2px rgba(38,34,28,.04)}
-.vizcard svg{display:block;width:100%;height:auto}
-.mapcard{padding:6px}
-.bkcard{padding:0;overflow:hidden}
-.bkhd{display:flex;align-items:center;gap:8px;padding:11px 14px;background:var(--well);
-      border-bottom:1px solid var(--line);font-size:14px}
-.bkhd span{margin-left:auto;font-family:Menlo,monospace;font-size:11.5px;color:var(--ink2)}
-.bkrow{display:flex;align-items:flex-start;gap:9px;padding:9px 14px;border-bottom:1px solid #F0E8D8;cursor:pointer}
-.bkrow:last-of-type{border-bottom:0}
-.bkbox{margin-top:3px;width:16px;height:16px;accent-color:var(--deep);flex:none}
-.bkmain{flex:1;min-width:0}
-.bkmain b{display:block;font-size:13.5px;font-weight:600;line-height:1.4}
-.bkmain i{font-style:normal;font-size:11.5px;color:var(--ink2)}
-.bkdue{text-align:right;flex:none;font-family:Menlo,monospace}
-.bkdue em{display:block;font-style:normal;font-size:11px;color:var(--ink2)}
-.bkdue s{text-decoration:none;font-size:10.5px;font-weight:700}
-.bkrow.over .bkdue s{color:#A34526}
-.bkrow.over{background:#FFF6F2}
-.bkrow.soon .bkdue s{color:#8A6D3B}
-.bkrow.ok .bkdue s{color:#3E8A7A}
-.bkrow.done{opacity:.5}
-.bkrow.done .bkmain b{text-decoration:line-through}
-.bknote{font-size:11px;color:var(--ink2);padding:9px 14px;background:var(--well)}
+      /* ===== v2 视觉层 ===== */
+      .tick {
+        padding: 2px 12px 0;
+      }
+      .daybar {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .cd {
+        display: flex;
+        gap: 12px;
+        align-items: stretch;
+        background: #fff7e8;
+        border: 1px solid #ead3bc;
+        border-left: 4px solid var(--lava);
+        border-radius: 12px;
+        padding: 12px 14px;
+        margin: 14px 0 10px;
+      }
+      .cdl {
+        text-align: center;
+        padding-right: 12px;
+        border-right: 1px dashed #e2d0b6;
+        min-width: 76px;
+      }
+      .cdl b {
+        display: block;
+        font-size: 30px;
+        line-height: 1;
+        color: var(--lava);
+        font-variant-numeric: tabular-nums;
+      }
+      .cdl span {
+        font-size: 11px;
+        color: var(--ink2);
+      }
+      .cdr {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+      }
+      .cdo b {
+        color: #a34526;
+        font-size: 16px;
+      }
+      .cdo i {
+        display: block;
+        font-style: normal;
+        font-size: 11.5px;
+        color: var(--ink2);
+        margin-top: 1px;
+      }
+      .cds {
+        font-size: 12.5px;
+        color: var(--ink2);
+      }
+      .cds b {
+        color: var(--deep);
+      }
+      .vizcard {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px;
+        margin-bottom: 10px;
+        box-shadow: 0 1px 2px rgba(38, 34, 28, 0.04);
+      }
+      .vizcard svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .mapcard {
+        padding: 6px;
+      }
+      .bkcard {
+        padding: 0;
+        overflow: hidden;
+      }
+      .bkhd {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 14px;
+        background: var(--well);
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+      }
+      .bkhd span {
+        margin-left: auto;
+        font-family: Menlo, monospace;
+        font-size: 11.5px;
+        color: var(--ink2);
+      }
+      .bkrow {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        padding: 9px 14px;
+        border-bottom: 1px solid #f0e8d8;
+        cursor: pointer;
+      }
+      .bkrow:last-of-type {
+        border-bottom: 0;
+      }
+      .bkbox {
+        margin-top: 3px;
+        width: 16px;
+        height: 16px;
+        accent-color: var(--deep);
+        flex: none;
+      }
+      .bkmain {
+        flex: 1;
+        min-width: 0;
+      }
+      .bkmain b {
+        display: block;
+        font-size: 13.5px;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+      .bkmain i {
+        font-style: normal;
+        font-size: 11.5px;
+        color: var(--ink2);
+      }
+      .bkdue {
+        text-align: right;
+        flex: none;
+        font-family: Menlo, monospace;
+      }
+      .bkdue em {
+        display: block;
+        font-style: normal;
+        font-size: 11px;
+        color: var(--ink2);
+      }
+      .bkdue s {
+        text-decoration: none;
+        font-size: 10.5px;
+        font-weight: 700;
+      }
+      .bkrow.over .bkdue s {
+        color: #a34526;
+      }
+      .bkrow.over {
+        background: #fff6f2;
+      }
+      .bkrow.soon .bkdue s {
+        color: #8a6d3b;
+      }
+      .bkrow.ok .bkdue s {
+        color: #3e8a7a;
+      }
+      .bkrow.done {
+        opacity: 0.5;
+      }
+      .bkrow.done .bkmain b {
+        text-decoration: line-through;
+      }
+      .bknote {
+        font-size: 11px;
+        color: var(--ink2);
+        padding: 9px 14px;
+        background: var(--well);
+      }
 
-/* ===== 一屏一天 · 横滑卡组 ===== */
-.deckwrap{margin:4px 0 18px}
-.deckhd{display:flex;align-items:baseline;gap:8px;margin-bottom:7px}
-.deckhd b{font-size:14px}
-.deckhd span{margin-left:auto;font-size:11.5px;color:var(--ink2);font-family:Menlo,monospace}
-.deck{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 0 9px;
-      -webkit-overflow-scrolling:touch;scrollbar-width:none}
-.deck::-webkit-scrollbar{display:none}
-.dc{flex:0 0 88%;max-width:392px;scroll-snap-align:center;background:var(--card);
-    border:1px solid var(--line);border-radius:14px;padding:12px 13px 10px;
-    box-shadow:0 1px 3px rgba(38,34,28,.06);display:flex;flex-direction:column}
-.dc header{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
-.dc header b{font-family:Menlo,monospace;font-size:15px;color:var(--lava)}
-.dc header em{font-style:normal;font-size:11.5px;color:var(--ink2);font-family:Menlo,monospace}
-.dc header i{font-style:normal;font-size:12.5px;font-weight:600}
-.dc header u{text-decoration:none;margin-left:auto;font-size:13px}
-.dct{font-size:12.5px;color:var(--ink2);margin:3px 0 1px;line-height:1.45}
-.dcbar{margin:1px -3px 3px}
-.dcl{list-style:none;flex:1}
-.dcl li{display:flex;gap:8px;padding:3.5px 0;font-size:13px;line-height:1.45;border-bottom:1px dashed #F1E9D9}
-.dcl li:last-child{border-bottom:0}
-.dcl time{flex:0 0 44px;font-family:Menlo,monospace;font-size:10.5px;color:var(--ink2);padding-top:2.5px}
-.dcf{display:flex;flex-direction:column;gap:1px;margin-top:6px;padding-top:7px;border-top:1px solid var(--line)}
-.dcf span{font-size:11.5px;color:var(--ink2)}
-.dcb{display:flex;align-items:center;margin-top:8px;min-height:20px}
-.dcw{font-size:11px;color:#A34526;background:var(--warnbg);border-radius:999px;padding:2px 8px}
-.dcgo{margin-left:auto;font-size:12px;color:var(--deep);font-weight:600}
-.dots{display:flex;gap:5px;justify-content:center;align-items:center}
-.dots i{width:5px;height:5px;border-radius:50%;background:#D6CAB2;transition:.18s}
-.dots i.on{background:var(--lava);width:15px;border-radius:3px}
-@media(min-width:760px){.dc{flex:0 0 47%}}
-@media(min-width:760px){.wrap{max-width:720px}}
-body{padding:14px 0 18px}
-.blk{max-width:680px;margin:0 auto}
-.blktag{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10px;letter-spacing:.16em;color:var(--ink2);padding:0 16px 6px}
-section{padding:0}
-</style>
-</head>
-<body>
-<div class="blk">
-<section id="days"><div class="wrap">
-  <div class="sh"><em>04</em><h2>逐日行程</h2><span>Day by Day</span></div>
-  <p class="slead">每天含：主活动 / 住 / 吃 / 备选。琥珀色条 = 与禁飞·安全强相关，翻到那天务必看。</p><div class="deckwrap"><div class="deckhd"><b>一屏一天</b><span>左右滑 · 共 10 天</span></div><div class="deck" id="deck"><article class="dc" data-day="d1"><header><b>D1</b><em></em><i>雅加达</i><u>✈🛏</u></header><p class="dct">飞一整天，落地就睡——不出航站楼</p><div class="dcbar"><svg class="daybar" viewBox="0 0 340 34" role="img" aria-label="当日时间分布 白天 到 午夜"><rect x="34" y="12" width="272" height="10" rx="5" fill="#E7DECB"/><rect x="102.0" y="12" width="147.33333333333331" height="10" fill="#FAF3E2"/><rect x="158.66666666666666" y="12" width="145.0666666666667" height="10" rx="5" fill="#1F5673" opacity=".18"/><line x1="102.0" y1="10" x2="102.0" y2="24" stroke="#D6CAB2" stroke-width="1"/><line x1="170.0" y1="10" x2="170.0" y2="24" stroke="#D6CAB2" stroke-width="1"/><line x1="238.0" y1="10" x2="238.0" y2="24" stroke="#D6CAB2" stroke-width="1"/><circle cx="158.66666666666666" cy="17" r="3.4" fill="#1F5673"/><circle cx="272.0" cy="17" r="3.4" fill="#1F5673"/><circle cx="303.73333333333335" cy="17" r="3.4" fill="#1F5673"/><text x="0" y="21" font-size="10" fill="#6E6558" font-family="Menlo,monospace">11:00</text><text x="340" y="21" font-size="10" fill="#6E6558" text-anchor="end" font-family="Menlo,monospace">23:48</text><text x="34" y="32" font-size="9.5" fill="#8B8172">3 项安排</text></svg></div><ul class="dcl"><li><time>白天</time><span>国际段飞行日，中途转机</span></li><li><time>夜间</time><span>落地 CGK T3，入境出示 e-VOA + A…</span></li><li><time>午夜</time><span>直接在 T3 楼内睡，推着行李走过去即到</span></li></ul><div class="dcf"><span class=dcs>🛏 T3 楼内二选一：Anara（唯一正规酒店，双床 ¥…</span><span class=dce>🍽 T3 24h 快餐：A&amp;W 本土菜单 / B…</span></div><div class="dcb"><span></span></div></article><article class="dc" data-day="d2"><header><b>D2</b><em></em><i>乌布</i><u>✈🚗🛕</u></header><p class="dct">梯田、圣泉与全程唯一的乌布夜</p><div class="dcbar"><svg class="daybar" viewBox="0 0 340 34" role="img" aria-label="当日时间分布 早 到 21:30"><rect x="34" y="12" width="272" height="10" rx="5" fill="#E7DECB"/><rect x="102.0" y="12" width="147.33333333333331" height="10" fill="#FAF3E2"/><rect x="113.33333333333334" y="12" width="164.33333333333334" height="10" rx="5" fill="#1F5673" opacity=".18"/><line x1="102.0" y1="10" x2="102.0" y2="24" stroke="#D6CAB2" stroke-width="1"/><line x1="170.0" y1="10" x2="170.0" y2="24" stroke="#D6CAB2" stroke-width="1"/><line x1="238.0" y1="10" x2="238.0" y2="24" stroke="#D6CAB2" stroke-width="1"/><circle cx="113.33333333333334" cy="17" r="3.4" fill="#1F5673"/><circle cx="170.0" cy="17" r="3.4" fill="#1F5673"/><circle cx="204.0" cy="17" r="3.4" fill="#1F5673"/><circle cx="240.26666666666665" cy="17" r="3.4" fill="#1F5673"/><circle cx="255.0" cy="17" r="3.4" fill="#1F5673"/><circle cx="277.6666666666667" cy="17" r="3.4" fill="#1F5673"/><text x="0" y="21" font-size="10" fill="#6E6558" font-family="Menlo,monospace">07:00</text><text x="340" y="21" font-size="10" fill="#6E6558" text-anchor="end" font-family="Menlo,monospace">21:30</text><text x="34" y="32" font-size="9.5" fill="#8B8172">6 项安排 · 有安全提示</text></svg></div><ul class="dcl"><li><time>早</time><span>CGK→DPS 早班</span></li><li><time>12:00</time><span>Gung Cung 烤乳猪</span></li><li><time>下午</time><span>德格拉朗梯田</span></li><li><time>日落</time><span>Campuhan 山脊步道</span></li><li><time>19:30</time><span>Legong 宫廷舞</span></li><li><time>21:30</time><span>回酒店睡，凌晨 2:30 火山团来接</span></li></ul><div class="dcf"><span class=dcs>🛏 Sri Ratih Cottages ¥420-53…</span><span class=dce>🍽 午 Gung Cung 乳猪 ¥25-40 · 晚 …</span></div><div class="dcb"><span class=dcw>⚠ 有安全提示</span></div></article><article class="dc" data-day="d3"><header><b>D3</b><em></em><i>巴图尔 → 图蓝本</i><u>🌋🚗</u></header><p class="dct">巴图尔火山日出徒步——全程唯一窗口</p><div class="dcbar"><svg class="daybar" viewBox="0 0 340 34" role="img" aria-label="当日时间分布 02:30 到 17:00"><rect x="34" y="12" width="272" height="10" rx="5" fill="#E7DECB"/><rect x="102.0" y="12" width="147.33333333333331" height="10" fill="#FAF3E2"/><rect x="62.333333333333336" y="12" width="164.33333333333334" height="10" rx="5" fill="#C75B39" opacity=".18"/><line x1="102.0" y1="10" x2="102.0" y2="24" stroke="#D6CAB2" stroke-width="1"/><line x1="170.0" y1="10" x2="170.0" y2="24" stroke="#D6CAB2" stroke-width="1"/><line x1="238.0" y1="10" x2="238.0" y2="24" stroke="#D6CAB2" stroke-width="1"/><circle cx="62.333333333333336" cy="17" r="3.4" fill="#C75B39"/><circle cx="79.33333333333333" cy="17" r="3.4" fill="#C75B39"/><circle cx="104.83333333333334" cy="17" r="3.4" fill="#1F5673"/><circle cx="130.33333333333334" cy="17" r="3.4" fill="#1F5673"/><circle cx="141.66666666666666" cy="17" r="3.4" fill="#1F5673"/><circle cx="192.66666666666669" cy="17" r="3.4" fill="#1F5673"/><circle cx="226.66666666666669" cy="17" r="3.4" fill="#1F5673"/><text x="0" y="21" font-size="10" fill="#6E6558" font-family="Menlo,monospace">02:30</text><text x="340" y="21" font-size="10" fill="#6E6558" text-anchor="end" font-family="Menlo,monospace">17:00</text><text x="34" y="32" font-size="9.5" fill="#8B8172">7 项安排 · 早起 · 有安全提示</text></svg></div><ul class="dcl"><li><time>02:30</time><span>接驾出发 Kintamani</span></li><li><time>04:00</time><span>开爬，约 2h 登顶山顶体感 5-10°C</span></li><li><time>06:15</time><span>云海日出，俯瞰巴图尔湖、远眺阿贡火山</span></li><li><time>08:30</time><span>下山路上 Kintamani 火山咖啡馆早餐，看…</span></li><li><time>…</time><span>另有 2 项</span></li><li><time>17:00</time><span>入住潜店</span></li></ul><div class="dcf"><span class=dcs>🛏 图蓝本潜店（3 晚同一家，见行前住宿清单）</span><span class=dce>🍽 火山团含早 · 午 Seniman 咖啡+简餐 · …</span></div><div class="dcb"><span class=dcw>⚠ 有安全提示</span></div></article><article class="dc" data-day="d4"><header><b>D4-6</b><em></em><i>图蓝本 / Amed</i><u>🤿</u></header><p class="dct">潜水三日：新手考证，持证者潜 30 米沉船</p><div class="dcbar"><svg class="daybar" viewBox="0 0 340 34" role="img" aria-label="当日时间分布 全天 到 晚"><rect x="34" y="12" width="272" height="10" rx="5" fill="#E7DECB"/><rect x="102.0" y="12" width="147.33333333333331" height="10" fill="#FAF3E2"/><rect x="141.66666666666666" y="12" width="113.33333333333334" height="10" rx="5" fill="#1F5673" opacity=".18"/><line x1="102.0" y1="10" x2="102.0" y2="24" stroke="#D6CAB2" stroke-width="1"/><line x1="170.0" y1="10" x2="170.0" y2="24" stroke="#D6CAB2" stroke-width="1"/><line x1="238.0" y1="10" x2="238.0" y2="24" stroke="#D6CAB2" stroke-width="1"/><circle cx="158.66666666666666" cy="17" r="3.4" fill="#1F5673"/><circle cx="158.66666666666666" cy="17" r="3.4" fill="#1F5673"/><circle cx="232.33333333333331" cy="17" r="3.4" fill="#1F5673"/><circle cx="141.66666666666666" cy="17" r="3.4" fill="#1F5673"/><circle cx="181.33333333333331" cy="17" r="3.4" fill="#1F5673"/><circle cx="255.0" cy="17" r="3.4" fill="#1F5673"/><text x="0" y="21" font-size="10" fill="#6E6558" font-family="Menlo,monospace">09:30</text><text x="340" y="21" font-size="10" fill="#6E6558" text-anchor="end" font-family="Menlo,monospace">19:30</text><text x="34" y="32" font-size="9.5" fill="#8B8172">6 项安排 · 有安全提示</text></svg></div><ul class="dcl"><li><time>全天</time><span>USS Liberty 沉船 2 潜</span></li><li><time>全天</time><span>考证线：开放水域潜｜持证线：Liberty 清晨</span></li><li><time>傍晚</time><span>Jemeluk 湾观景台</span></li><li><time>上午</time><span>最后 2 潜，考核拿证 🎉</span></li><li><time>13:00</time><span>🚗 图蓝本→Sanur 约 2.5h，入住后海滨…</span></li><li><time>晚</time><span>Kayu Manis</span></li></ul><div class="dcf"><span class=dcs>🛏 图蓝本潜店 ×2 → Sanur ×1（THE 10…</span><span class=dce>🍽 潜店餐 · Warung Rusti 家常 ¥20-…</span></div><div class="dcb"><span class=dcw>⚠ 有安全提示</span></div></article><article class="dc" data-day="d7"><header><b>D7</b><em></em><i>佩尼达</i><u>⛴🦖</u></header><p class="dct">Kelingking 精灵坠崖 + Manta 浮潜</p><div class="dcbar"><svg class="daybar" viewBox="0 0 340 34" role="img" aria-label="当日时间分布 07:30 到 17:00"><rect x="34" y="12" width="272" height="10" rx="5" fill="#E7DECB"/><rect x="102.0" y="12" width="147.33333333333331" height="10" fill="#FAF3E2"/><rect x="119.0" y="12" width="107.66666666666669" height="10" rx="5" fill="#1F5673" opacity=".18"/><line x1="102.0" y1="10" x2="102.0" y2="24" stroke="#D6CAB2" stroke-width="1"/><line x1="170.0" y1="10" x2="170.0" y2="24" stroke="#D6CAB2" stroke-width="1"/><line x1="238.0" y1="10" x2="238.0" y2="24" stroke="#D6CAB2" stroke-width="1"/><circle cx="119.0" cy="17" r="3.4" fill="#1F5673"/><circle cx="136.0" cy="17" r="3.4" fill="#1F5673"/><circle cx="164.33333333333334" cy="17" r="3.4" fill="#1F5673"/><circle cx="181.33333333333331" cy="17" r="3.4" fill="#1F5673"/><circle cx="192.66666666666669" cy="17" r="3.4" fill="#1F5673"/><circle cx="226.66666666666669" cy="17" r="3.4" fill="#1F5673"/><text x="0" y="21" font-size="10" fill="#6E6558" font-family="Menlo,monospace">07:30</text><text x="340" y="21" font-size="10" fill="#6E6558" text-anchor="end" font-family="Menlo,monospace">17:00</text><text x="34" y="32" font-size="9.5" fill="#8B8172">6 项安排 · 有安全提示</text></svg></div><ul class="dcl"><li><time>07:30</time><span>Sanur 快艇出发</span></li><li><time>09:00</time><span>Kelingking 精灵坠崖</span></li><li><time>11:30</time><span>破碎海滩 → 天使浴池</span></li><li><time>13:00</time><span>Crystal Bay 一带午饭</span></li><li><time>14:00</time><span>Manta Point 浮潜</span></li><li><time>17:00</time><span>快艇回 Sanur，晚餐 Junsei 烧鸟或步…</span></li></ul><div class="dcf"><span class=dcs>🛏 Sanur 同一家连住，免搬行李</span><span class=dce>🍽 打包早餐 · 午 Penida Colada ¥25…</span></div><div class="dcb"><span class=dcw>⚠ 有安全提示</span></div></article><article class="dc" data-day="d8"><header><b>D8</b><em></em><i>拉布安巴焦</i><u>✈🌅</u></header><p class="dct">龙之门户：取现、洞穴、日落、夜市</p><div class="dcbar"><svg class="daybar" viewBox="0 0 340 34" role="img" aria-label="当日时间分布 上午 到 19:00"><rect x="34" y="12" width="272" height="10" rx="5" fill="#E7DECB"/><rect x="102.0" y="12" width="147.33333333333331" height="10" fill="#FAF3E2"/><rect x="141.66666666666666" y="12" width="107.66666666666666" height="10" rx="5" fill="#1F5673" opacity=".18"/><line x1="102.0" y1="10" x2="102.0" y2="24" stroke="#D6CAB2" stroke-width="1"/><line x1="170.0" y1="10" x2="170.0" y2="24" stroke="#D6CAB2" stroke-width="1"/><line x1="238.0" y1="10" x2="238.0" y2="24" stroke="#D6CAB2" stroke-width="1"/><circle cx="141.66666666666666" cy="17" r="3.4" fill="#1F5673"/><circle cx="181.33333333333331" cy="17" r="3.4" fill="#1F5673"/><circle cx="198.33333333333331" cy="17" r="3.4" fill="#1F5673"/><circle cx="232.33333333333331" cy="17" r="3.4" fill="#1F5673"/><circle cx="249.33333333333331" cy="17" r="3.4" fill="#1F5673"/><text x="0" y="21" font-size="10" fill="#6E6558" font-family="Menlo,monospace">09:30</text><text x="340" y="21" font-size="10" fill="#6E6558" text-anchor="end" font-family="Menlo,monospace">19:00</text><text x="34" y="32" font-size="9.5" fill="#8B8172">5 项安排</text></svg></div><ul class="dcl"><li><time>上午</time><span>DPS→LBJ 上午班，入住放行李</span></li><li><time>13:00</time><span>第一件事取现金</span></li><li><time>14:30</time><span>Rangko 洞</span></li><li><time>17:30</time><span>Paradise Bar</span></li><li><time>19:00</time><span>Kampung Ujung 海鲜夜市</span></li></ul><div class="dcf"><span class=dcs>🛏 LBJ 两晚同一家可寄存行李：Komodo Lodg…</span><span class=dce>🍽 午镇内简餐 · 晚夜市烤鱼 ¥18-59/人</span></div><div class="dcb"><span></span></div></article><article class="dc" data-day="d9"><header><b>D9-11</b><em></em><i>科摩多船宿 3D2N</i><u>⛴🦎</u></header><p class="dct">龙、粉沙滩、Padar 日出与 Manta</p><div class="dcbar"><svg class="daybar" viewBox="0 0 340 34" role="img" aria-label="当日时间分布 白天 到 傍晚"><rect x="34" y="12" width="272" height="10" rx="5" fill="#E7DECB"/><rect x="102.0" y="12" width="147.33333333333331" height="10" fill="#FAF3E2"/><rect x="90.66666666666667" y="12" width="141.66666666666663" height="10" rx="5" fill="#C75B39" opacity=".18"/><line x1="102.0" y1="10" x2="102.0" y2="24" stroke="#D6CAB2" stroke-width="1"/><line x1="170.0" y1="10" x2="170.0" y2="24" stroke="#D6CAB2" stroke-width="1"/><line x1="238.0" y1="10" x2="238.0" y2="24" stroke="#D6CAB2" stroke-width="1"/><circle cx="158.66666666666666" cy="17" r="3.4" fill="#1F5673"/><circle cx="90.66666666666667" cy="17" r="3.4" fill="#C75B39"/><circle cx="192.66666666666669" cy="17" r="3.4" fill="#1F5673"/><circle cx="96.33333333333333" cy="17" r="3.4" fill="#1F5673"/><circle cx="232.33333333333331" cy="17" r="3.4" fill="#1F5673"/><text x="0" y="21" font-size="10" fill="#6E6558" font-family="Menlo,monospace">05:00</text><text x="340" y="21" font-size="10" fill="#6E6558" text-anchor="end" font-family="Menlo,monospace">17:30</text><text x="34" y="32" font-size="9.5" fill="#8B8172">5 项安排 · 早起 · 有安全提示</text></svg></div><ul class="dcl"><li><time>白天</time><span>Kelor 岛 → Rinca/科摩多岛看龙</span></li><li><time>05:00</time><span>Padar 岛日出</span></li><li><time>午后</time><span>Manta Point → Taka Makas…</span></li><li><time>清晨</time><span>最后一轮浮潜，午后回港</span></li><li><time>傍晚</time><span>Meruorah 泳池瘫平，或再刷一次夜市</span></li></ul><div class="dcf"><span class=dcs>🛏 船宿 ×2 晚 → 回 LBJ 同一家 ×1</span><span class=dce>🍽 船餐全包：三餐现做+零食+咖啡茶水；印尼家常+沿途现…</span></div><div class="dcb"><span class=dcw>⚠ 有安全提示</span></div></article><article class="dc" data-day="d12"><header><b>D12</b><em></em><i>乌鲁瓦图</i><u>✈🔥</u></header><p class="dct">断崖火舞与沙滩海鲜的巴厘压轴夜</p><div class="dcbar"><svg class="daybar" viewBox="0 0 340 34" role="img" aria-label="当日时间分布 中午 到 19:30"><rect x="34" y="12" width="272" height="10" rx="5" fill="#E7DECB"/><rect x="102.0" y="12" width="147.33333333333331" height="10" fill="#FAF3E2"/><rect x="170.0" y="12" width="85.0" height="10" rx="5" fill="#1F5673" opacity=".18"/><line x1="102.0" y1="10" x2="102.0" y2="24" stroke="#D6CAB2" stroke-width="1"/><line x1="170.0" y1="10" x2="170.0" y2="24" stroke="#D6CAB2" stroke-width="1"/><line x1="238.0" y1="10" x2="238.0" y2="24" stroke="#D6CAB2" stroke-width="1"/><circle cx="170.0" cy="17" r="3.4" fill="#1F5673"/><circle cx="221.0" cy="17" r="3.4" fill="#1F5673"/><circle cx="238.0" cy="17" r="3.4" fill="#1F5673"/><circle cx="255.0" cy="17" r="3.4" fill="#1F5673"/><text x="0" y="21" font-size="10" fill="#6E6558" font-family="Menlo,monospace">12:00</text><text x="340" y="21" font-size="10" fill="#6E6558" text-anchor="end" font-family="Menlo,monospace">19:30</text><text x="34" y="32" font-size="9.5" fill="#8B8172">4 项安排</text></svg></div><ul class="dcl"><li><time>中午</time><span>LBJ→DPS，入住金巴兰</span></li><li><time>16:30</time><span>乌鲁瓦图断崖庙</span></li><li><time>18:00</time><span>Kecak 火舞</span></li><li><time>19:30</time><span>金巴兰海鲜烧烤</span></li></ul><div class="dcf"><span class=dcs>🛏 Keraton Jimbaran ¥550-750（…</span><span class=dce>🍽 海鲜 set menu 人均 IDR 25-50万 …</span></div><div class="dcb"><span></span></div></article><article class="dc" data-day="d13"><header><b>D13</b><em></em><i>乌鲁瓦图 → 雅加达</i><u>🏖✈</u></header><p class="dct">睡到自然醒，海滩泡到日落前</p><div class="dcbar"><svg class="daybar" viewBox="0 0 340 34" role="img" aria-label="当日时间分布 上午 到 深夜"><rect x="34" y="12" width="272" height="10" rx="5" fill="#E7DECB"/><rect x="102.0" y="12" width="147.33333333333331" height="10" fill="#FAF3E2"/><rect x="141.66666666666666" y="12" width="153.00000000000003" height="10" rx="5" fill="#1F5673" opacity=".18"/><line x1="102.0" y1="10" x2="102.0" y2="24" stroke="#D6CAB2" stroke-width="1"/><line x1="170.0" y1="10" x2="170.0" y2="24" stroke="#D6CAB2" stroke-width="1"/><line x1="238.0" y1="10" x2="238.0" y2="24" stroke="#D6CAB2" stroke-width="1"/><circle cx="141.66666666666666" cy="17" r="3.4" fill="#1F5673"/><circle cx="181.33333333333331" cy="17" r="3.4" fill="#1F5673"/><circle cx="215.33333333333331" cy="17" r="3.4" fill="#1F5673"/><circle cx="294.6666666666667" cy="17" r="3.4" fill="#1F5673"/><text x="0" y="21" font-size="10" fill="#6E6558" font-family="Menlo,monospace">09:30</text><text x="340" y="21" font-size="10" fill="#6E6558" text-anchor="end" font-family="Menlo,monospace">23:00</text><text x="34" y="32" font-size="9.5" fill="#8B8172">4 项安排 · 有安全提示</text></svg></div><ul class="dcl"><li><time>上午</time><span>Melasti Beach</span></li><li><time>13:00</time><span>Single Fin</span></li><li><time>16:00</time><span>spa 收尾 → 去机场，晚班 DPS→CGK</span></li><li><time>深夜</time><span>回到 T3，胶囊 transit 价过夜</span></li></ul><div class="dcf"><span class=dcs>🛏 CGK T3：Digital 胶囊（transit …</span><span class=dce>🍽 午 Single Fin · 晚 T3 24h 快餐</span></div><div class="dcb"><span class=dcw>⚠ 有安全提示</span></div></article><article class="dc" data-day="d14"><header><b>D14</b><em></em><i>回国</i><u>✈🏠</u></header><p class="dct">最后一顿印尼菜，午后起飞</p><div class="dcbar"><svg class="daybar" viewBox="0 0 340 34" role="img" aria-label="当日时间分布 上午 到 午后"><rect x="34" y="12" width="272" height="10" rx="5" fill="#E7DECB"/><rect x="102.0" y="12" width="147.33333333333331" height="10" fill="#FAF3E2"/><rect x="141.66666666666666" y="12" width="51.00000000000003" height="10" rx="5" fill="#1F5673" opacity=".18"/><line x1="102.0" y1="10" x2="102.0" y2="24" stroke="#D6CAB2" stroke-width="1"/><line x1="170.0" y1="10" x2="170.0" y2="24" stroke="#D6CAB2" stroke-width="1"/><line x1="238.0" y1="10" x2="238.0" y2="24" stroke="#D6CAB2" stroke-width="1"/><circle cx="141.66666666666666" cy="17" r="3.4" fill="#1F5673"/><circle cx="170.0" cy="17" r="3.4" fill="#1F5673"/><circle cx="192.66666666666669" cy="17" r="3.4" fill="#1F5673"/><text x="0" y="21" font-size="10" fill="#6E6558" font-family="Menlo,monospace">09:30</text><text x="340" y="21" font-size="10" fill="#6E6558" text-anchor="end" font-family="Menlo,monospace">14:00</text><text x="34" y="32" font-size="9.5" fill="#8B8172">3 项安排</text></svg></div><ul class="dcl"><li><time>上午</time><span>酒店早餐、收拾，起飞前 3h 到航站楼</span></li><li><time>12:00</time><span>T3 国际区吃最后一顿 Nasi Padang</span></li><li><time>午后</time><span>起飞回国，转机后次日凌晨到家</span></li></ul><div class="dcf"></div><div class="dcb"><span></span></div></article></div><div class="dots" id="dots"><i data-i="0"></i><i data-i="1"></i><i data-i="2"></i><i data-i="3"></i><i data-i="4"></i><i data-i="5"></i><i data-i="6"></i><i data-i="7"></i><i data-i="8"></i><i data-i="9"></i></div></div>
-</div></section>
-</div>
-<script>
-(function(){
-  var deck=document.getElementById('deck'), dots=document.getElementById('dots');
-  if(!deck) return;
-  var cards=[].slice.call(deck.querySelectorAll('.dc'));
-  var ds=dots?[].slice.call(dots.querySelectorAll('i')):[];
-  function sync(){
-    var mid=deck.scrollLeft+deck.clientWidth/2, best=0, bd=1e9;
-    cards.forEach(function(c,i){
-      var cm=c.offsetLeft+c.offsetWidth/2, d=Math.abs(cm-mid);
-      if(d<bd){bd=d;best=i}
-    });
-    ds.forEach(function(d,i){ d.classList.toggle('on', i===best) });
-  }
-  deck.addEventListener('scroll', function(){ window.requestAnimationFrame(sync) }, {passive:true});
-  ds.forEach(function(d,i){ d.addEventListener('click', function(){
-    cards[i].scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
-  })});
-  // iframe sandbox 无 same-origin，锚点必须 JS 跳
-  deck.addEventListener('click', function(e){
-    var b=e.target.closest('.dcgo'); if(!b) return;
-    var t=document.getElementById(b.dataset.gotoDay);
-    if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
-  });
-  sync();
-})();
-</script>
-</body>
+      /* ===== 一屏一天 · 横滑卡组 ===== */
+      .deckwrap {
+        margin: 4px 0 18px;
+      }
+      .deckhd {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 7px;
+      }
+      .deckhd b {
+        font-size: 14px;
+      }
+      .deckhd span {
+        margin-left: auto;
+        font-size: 11.5px;
+        color: var(--ink2);
+        font-family: Menlo, monospace;
+      }
+      .deck {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 2px 0 9px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .deck::-webkit-scrollbar {
+        display: none;
+      }
+      .dc {
+        flex: 0 0 88%;
+        max-width: 392px;
+        scroll-snap-align: center;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px 13px 10px;
+        box-shadow: 0 1px 3px rgba(38, 34, 28, 0.06);
+        display: flex;
+        flex-direction: column;
+      }
+      .dc header {
+        display: flex;
+        align-items: baseline;
+        gap: 7px;
+        flex-wrap: wrap;
+      }
+      .dc header b {
+        font-family: Menlo, monospace;
+        font-size: 15px;
+        color: var(--lava);
+      }
+      .dc header em {
+        font-style: normal;
+        font-size: 11.5px;
+        color: var(--ink2);
+        font-family: Menlo, monospace;
+      }
+      .dc header i {
+        font-style: normal;
+        font-size: 12.5px;
+        font-weight: 600;
+      }
+      .dc header u {
+        text-decoration: none;
+        margin-left: auto;
+        font-size: 13px;
+      }
+      .dct {
+        font-size: 12.5px;
+        color: var(--ink2);
+        margin: 3px 0 1px;
+        line-height: 1.45;
+      }
+      .dcbar {
+        margin: 1px -3px 3px;
+      }
+      .dcl {
+        list-style: none;
+        flex: 1;
+      }
+      .dcl li {
+        display: flex;
+        gap: 8px;
+        padding: 3.5px 0;
+        font-size: 13px;
+        line-height: 1.45;
+        border-bottom: 1px dashed #f1e9d9;
+      }
+      .dcl li:last-child {
+        border-bottom: 0;
+      }
+      .dcl time {
+        flex: 0 0 44px;
+        font-family: Menlo, monospace;
+        font-size: 10.5px;
+        color: var(--ink2);
+        padding-top: 2.5px;
+      }
+      .dcf {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        margin-top: 6px;
+        padding-top: 7px;
+        border-top: 1px solid var(--line);
+      }
+      .dcf span {
+        font-size: 11.5px;
+        color: var(--ink2);
+      }
+      .dcb {
+        display: flex;
+        align-items: center;
+        margin-top: 8px;
+        min-height: 20px;
+      }
+      .dcw {
+        font-size: 11px;
+        color: #a34526;
+        background: var(--warnbg);
+        border-radius: 999px;
+        padding: 2px 8px;
+      }
+      .dcgo {
+        margin-left: auto;
+        font-size: 12px;
+        color: var(--deep);
+        font-weight: 600;
+      }
+      .dots {
+        display: flex;
+        gap: 5px;
+        justify-content: center;
+        align-items: center;
+      }
+      .dots i {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #d6cab2;
+        transition: 0.18s;
+      }
+      .dots i.on {
+        background: var(--lava);
+        width: 15px;
+        border-radius: 3px;
+      }
+      @media (min-width: 760px) {
+        .dc {
+          flex: 0 0 47%;
+        }
+      }
+      @media (min-width: 760px) {
+        .wrap {
+          max-width: 720px;
+        }
+      }
+      body {
+        padding: 14px 0 18px;
+      }
+      .blk {
+        max-width: 680px;
+        margin: 0 auto;
+      }
+      .blktag {
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        color: var(--ink2);
+        padding: 0 16px 6px;
+      }
+      section {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="blk">
+      <section id="days">
+        <div class="wrap">
+          <div class="sh">
+            <em>04</em>
+            <h2>逐日行程</h2>
+            <span>Day by Day</span>
+          </div>
+          <p class="slead">
+            每天含：主活动 / 住 / 吃 / 备选。琥珀色条 =
+            与禁飞·安全强相关，翻到那天务必看。
+          </p>
+          <div class="deckwrap">
+            <div class="deckhd">
+              <b>一屏一天</b><span>左右滑 · 共 10 天</span>
+            </div>
+            <div class="deck" id="deck">
+              <article class="dc" data-day="d1">
+                <header><b>D1</b><em></em><i>雅加达</i><u>✈🛏</u></header>
+                <p class="dct">飞一整天，落地就睡——不出航站楼</p>
+                <div class="dcbar">
+                  <svg
+                    class="daybar"
+                    viewBox="0 0 340 34"
+                    role="img"
+                    aria-label="当日时间分布 白天 到 午夜"
+                  >
+                    <rect
+                      x="34"
+                      y="12"
+                      width="272"
+                      height="10"
+                      rx="5"
+                      fill="#E7DECB"
+                    />
+                    <rect
+                      x="102.0"
+                      y="12"
+                      width="147.33333333333331"
+                      height="10"
+                      fill="#FAF3E2"
+                    />
+                    <rect
+                      x="158.66666666666666"
+                      y="12"
+                      width="145.0666666666667"
+                      height="10"
+                      rx="5"
+                      fill="#1F5673"
+                      opacity=".18"
+                    />
+                    <line
+                      x1="102.0"
+                      y1="10"
+                      x2="102.0"
+                      y2="24"
+                      stroke="#D6CAB2"
+                      stroke-width="1"
+                    />
+                    <line
+                      x1="170.0"
+                      y1="10"
+                      x2="170.0"
+                      y2="24"
+                      stroke="#D6CAB2"
+                      stroke-width="1"
+                    />
+                    <line
+                      x1="238.0"
+                      y1="10"
+                      x2="238.0"
+                      y2="24"
+                      stroke="#D6CAB2"
+                      stroke-width="1"
+                    />
+                    <circle
+                      cx="158.66666666666666"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <circle cx="272.0" cy="17" r="3.4" fill="#1F5673" />
+                    <circle
+                      cx="303.73333333333335"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <text
+                      x="0"
+                      y="21"
+                      font-size="10"
+                      fill="#6E6558"
+                      font-family="Menlo,monospace"
+                    >
+                      11:00
+                    </text>
+                    <text
+                      x="340"
+                      y="21"
+                      font-size="10"
+                      fill="#6E6558"
+                      text-anchor="end"
+                      font-family="Menlo,monospace"
+                    >
+                      23:48
+                    </text>
+                    <text x="34" y="32" font-size="9.5" fill="#8B8172">
+                      3 项安排
+                    </text>
+                  </svg>
+                </div>
+                <ul class="dcl">
+                  <li><time>白天</time><span>国际段飞行日，中途转机</span></li>
+                  <li>
+                    <time>夜间</time
+                    ><span>落地 CGK T3，入境出示 e-VOA + A…</span>
+                  </li>
+                  <li>
+                    <time>午夜</time
+                    ><span>直接在 T3 楼内睡，推着行李走过去即到</span>
+                  </li>
+                </ul>
+                <div class="dcf">
+                  <span class="dcs"
+                    >🛏 T3 楼内二选一：Anara（唯一正规酒店，双床 ¥…</span
+                  ><span class="dce"
+                    >🍽 T3 24h 快餐：A&amp;W 本土菜单 / B…</span
+                  >
+                </div>
+                <div class="dcb"><span></span></div>
+              </article>
+              <article class="dc" data-day="d2">
+                <header><b>D2</b><em></em><i>乌布</i><u>✈🚗🛕</u></header>
+                <p class="dct">梯田、圣泉与全程唯一的乌布夜</p>
+                <div class="dcbar">
+                  <svg
+                    class="daybar"
+                    viewBox="0 0 340 34"
+                    role="img"
+                    aria-label="当日时间分布 早 到 21:30"
+                  >
+                    <rect
+                      x="34"
+                      y="12"
+                      width="272"
+                      height="10"
+                      rx="5"
+                      fill="#E7DECB"
+                    />
+                    <rect
+                      x="102.0"
+                      y="12"
+                      width="147.33333333333331"
+                      height="10"
+                      fill="#FAF3E2"
+                    />
+                    <rect
+                      x="113.33333333333334"
+                      y="12"
+                      width="164.33333333333334"
+                      height="10"
+                      rx="5"
+                      fill="#1F5673"
+                      opacity=".18"
+                    />
+                    <line
+                      x1="102.0"
+                      y1="10"
+                      x2="102.0"
+                      y2="24"
+                      stroke="#D6CAB2"
+                      stroke-width="1"
+                    />
+                    <line
+                      x1="170.0"
+                      y1="10"
+                      x2="170.0"
+                      y2="24"
+                      stroke="#D6CAB2"
+                      stroke-width="1"
+                    />
+                    <line
+                      x1="238.0"
+                      y1="10"
+                      x2="238.0"
+                      y2="24"
+                      stroke="#D6CAB2"
+                      stroke-width="1"
+                    />
+                    <circle
+                      cx="113.33333333333334"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <circle cx="170.0" cy="17" r="3.4" fill="#1F5673" />
+                    <circle cx="204.0" cy="17" r="3.4" fill="#1F5673" />
+                    <circle
+                      cx="240.26666666666665"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <circle cx="255.0" cy="17" r="3.4" fill="#1F5673" />
+                    <circle
+                      cx="277.6666666666667"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <text
+                      x="0"
+                      y="21"
+                      font-size="10"
+                      fill="#6E6558"
+                      font-family="Menlo,monospace"
+                    >
+                      07:00
+                    </text>
+                    <text
+                      x="340"
+                      y="21"
+                      font-size="10"
+                      fill="#6E6558"
+                      text-anchor="end"
+                      font-family="Menlo,monospace"
+                    >
+                      21:30
+                    </text>
+                    <text x="34" y="32" font-size="9.5" fill="#8B8172">
+                      6 项安排 · 有安全提示
+                    </text>
+                  </svg>
+                </div>
+                <ul class="dcl">
+                  <li><time>早</time><span>CGK→DPS 早班</span></li>
+                  <li><time>12:00</time><span>Gung Cung 烤乳猪</span></li>
+                  <li><time>下午</time><span>德格拉朗梯田</span></li>
+                  <li><time>日落</time><span>Campuhan 山脊步道</span></li>
+                  <li><time>19:30</time><span>Legong 宫廷舞</span></li>
+                  <li>
+                    <time>21:30</time
+                    ><span>回酒店睡，凌晨 2:30 火山团来接</span>
+                  </li>
+                </ul>
+                <div class="dcf">
+                  <span class="dcs">🛏 Sri Ratih Cottages ¥420-53…</span
+                  ><span class="dce">🍽 午 Gung Cung 乳猪 ¥25-40 · 晚 …</span>
+                </div>
+                <div class="dcb"><span class="dcw">⚠ 有安全提示</span></div>
+              </article>
+              <article class="dc" data-day="d3">
+                <header>
+                  <b>D3</b><em></em><i>巴图尔 → 图蓝本</i><u>🌋🚗</u>
+                </header>
+                <p class="dct">巴图尔火山日出徒步——全程唯一窗口</p>
+                <div class="dcbar">
+                  <svg
+                    class="daybar"
+                    viewBox="0 0 340 34"
+                    role="img"
+                    aria-label="当日时间分布 02:30 到 17:00"
+                  >
+                    <rect
+                      x="34"
+                      y="12"
+                      width="272"
+                      height="10"
+                      rx="5"
+                      fill="#E7DECB"
+                    />
+                    <rect
+                      x="102.0"
+                      y="12"
+                      width="147.33333333333331"
+                      height="10"
+                      fill="#FAF3E2"
+                    />
+                    <rect
+                      x="62.333333333333336"
+                      y="12"
+                      width="164.33333333333334"
+                      height="10"
+                      rx="5"
+                      fill="#C75B39"
+                      opacity=".18"
+                    />
+                    <line
+                      x1="102.0"
+                      y1="10"
+                      x2="102.0"
+                      y2="24"
+                      stroke="#D6CAB2"
+                      stroke-width="1"
+                    />
+                    <line
+                      x1="170.0"
+                      y1="10"
+                      x2="170.0"
+                      y2="24"
+                      stroke="#D6CAB2"
+                      stroke-width="1"
+                    />
+                    <line
+                      x1="238.0"
+                      y1="10"
+                      x2="238.0"
+                      y2="24"
+                      stroke="#D6CAB2"
+                      stroke-width="1"
+                    />
+                    <circle
+                      cx="62.333333333333336"
+                      cy="17"
+                      r="3.4"
+                      fill="#C75B39"
+                    />
+                    <circle
+                      cx="79.33333333333333"
+                      cy="17"
+                      r="3.4"
+                      fill="#C75B39"
+                    />
+                    <circle
+                      cx="104.83333333333334"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <circle
+                      cx="130.33333333333334"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <circle
+                      cx="141.66666666666666"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <circle
+                      cx="192.66666666666669"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <circle
+                      cx="226.66666666666669"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <text
+                      x="0"
+                      y="21"
+                      font-size="10"
+                      fill="#6E6558"
+                      font-family="Menlo,monospace"
+                    >
+                      02:30
+                    </text>
+                    <text
+                      x="340"
+                      y="21"
+                      font-size="10"
+                      fill="#6E6558"
+                      text-anchor="end"
+                      font-family="Menlo,monospace"
+                    >
+                      17:00
+                    </text>
+                    <text x="34" y="32" font-size="9.5" fill="#8B8172">
+                      7 项安排 · 早起 · 有安全提示
+                    </text>
+                  </svg>
+                </div>
+                <ul class="dcl">
+                  <li><time>02:30</time><span>接驾出发 Kintamani</span></li>
+                  <li>
+                    <time>04:00</time
+                    ><span>开爬，约 2h 登顶山顶体感 5-10°C</span>
+                  </li>
+                  <li>
+                    <time>06:15</time
+                    ><span>云海日出，俯瞰巴图尔湖、远眺阿贡火山</span>
+                  </li>
+                  <li>
+                    <time>08:30</time
+                    ><span>下山路上 Kintamani 火山咖啡馆早餐，看…</span>
+                  </li>
+                  <li><time>…</time><span>另有 2 项</span></li>
+                  <li><time>17:00</time><span>入住潜店</span></li>
+                </ul>
+                <div class="dcf">
+                  <span class="dcs"
+                    >🛏 图蓝本潜店（3 晚同一家，见行前住宿清单）</span
+                  ><span class="dce"
+                    >🍽 火山团含早 · 午 Seniman 咖啡+简餐 · …</span
+                  >
+                </div>
+                <div class="dcb"><span class="dcw">⚠ 有安全提示</span></div>
+              </article>
+              <article class="dc" data-day="d4">
+                <header>
+                  <b>D4-6</b><em></em><i>图蓝本 / Amed</i><u>🤿</u>
+                </header>
+                <p class="dct">潜水三日：新手考证，持证者潜 30 米沉船</p>
+                <div class="dcbar">
+                  <svg
+                    class="daybar"
+                    viewBox="0 0 340 34"
+                    role="img"
+                    aria-label="当日时间分布 全天 到 晚"
+                  >
+                    <rect
+                      x="34"
+                      y="12"
+                      width="272"
+                      height="10"
+                      rx="5"
+                      fill="#E7DECB"
+                    />
+                    <rect
+                      x="102.0"
+                      y="12"
+                      width="147.33333333333331"
+                      height="10"
+                      fill="#FAF3E2"
+                    />
+                    <rect
+                      x="141.66666666666666"
+                      y="12"
+                      width="113.33333333333334"
+                      height="10"
+                      rx="5"
+                      fill="#1F5673"
+                      opacity=".18"
+                    />
+                    <line
+                      x1="102.0"
+                      y1="10"
+                      x2="102.0"
+                      y2="24"
+                      stroke="#D6CAB2"
+                      stroke-width="1"
+                    />
+                    <line
+                      x1="170.0"
+                      y1="10"
+                      x2="170.0"
+                      y2="24"
+                      stroke="#D6CAB2"
+                      stroke-width="1"
+                    />
+                    <line
+                      x1="238.0"
+                      y1="10"
+                      x2="238.0"
+                      y2="24"
+                      stroke="#D6CAB2"
+                      stroke-width="1"
+                    />
+                    <circle
+                      cx="158.66666666666666"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <circle
+                      cx="158.66666666666666"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <circle
+                      cx="232.33333333333331"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <circle
+                      cx="141.66666666666666"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <circle
+                      cx="181.33333333333331"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <circle cx="255.0" cy="17" r="3.4" fill="#1F5673" />
+                    <text
+                      x="0"
+                      y="21"
+                      font-size="10"
+                      fill="#6E6558"
+                      font-family="Menlo,monospace"
+                    >
+                      09:30
+                    </text>
+                    <text
+                      x="340"
+                      y="21"
+                      font-size="10"
+                      fill="#6E6558"
+                      text-anchor="end"
+                      font-family="Menlo,monospace"
+                    >
+                      19:30
+                    </text>
+                    <text x="34" y="32" font-size="9.5" fill="#8B8172">
+                      6 项安排 · 有安全提示
+                    </text>
+                  </svg>
+                </div>
+                <ul class="dcl">
+                  <li><time>全天</time><span>USS Liberty 沉船 2 潜</span></li>
+                  <li>
+                    <time>全天</time
+                    ><span>考证线：开放水域潜｜持证线：Liberty 清晨</span>
+                  </li>
+                  <li><time>傍晚</time><span>Jemeluk 湾观景台</span></li>
+                  <li><time>上午</time><span>最后 2 潜，考核拿证 🎉</span></li>
+                  <li>
+                    <time>13:00</time
+                    ><span>🚗 图蓝本→Sanur 约 2.5h，入住后海滨…</span>
+                  </li>
+                  <li><time>晚</time><span>Kayu Manis</span></li>
+                </ul>
+                <div class="dcf">
+                  <span class="dcs">🛏 图蓝本潜店 ×2 → Sanur ×1（THE 10…</span
+                  ><span class="dce">🍽 潜店餐 · Warung Rusti 家常 ¥20-…</span>
+                </div>
+                <div class="dcb"><span class="dcw">⚠ 有安全提示</span></div>
+              </article>
+              <article class="dc" data-day="d7">
+                <header><b>D7</b><em></em><i>佩尼达</i><u>⛴🦖</u></header>
+                <p class="dct">Kelingking 精灵坠崖 + Manta 浮潜</p>
+                <div class="dcbar">
+                  <svg
+                    class="daybar"
+                    viewBox="0 0 340 34"
+                    role="img"
+                    aria-label="当日时间分布 07:30 到 17:00"
+                  >
+                    <rect
+                      x="34"
+                      y="12"
+                      width="272"
+                      height="10"
+                      rx="5"
+                      fill="#E7DECB"
+                    />
+                    <rect
+                      x="102.0"
+                      y="12"
+                      width="147.33333333333331"
+                      height="10"
+                      fill="#FAF3E2"
+                    />
+                    <rect
+                      x="119.0"
+                      y="12"
+                      width="107.66666666666669"
+                      height="10"
+                      rx="5"
+                      fill="#1F5673"
+                      opacity=".18"
+                    />
+                    <line
+                      x1="102.0"
+                      y1="10"
+                      x2="102.0"
+                      y2="24"
+                      stroke="#D6CAB2"
+                      stroke-width="1"
+                    />
+                    <line
+                      x1="170.0"
+                      y1="10"
+                      x2="170.0"
+                      y2="24"
+                      stroke="#D6CAB2"
+                      stroke-width="1"
+                    />
+                    <line
+                      x1="238.0"
+                      y1="10"
+                      x2="238.0"
+                      y2="24"
+                      stroke="#D6CAB2"
+                      stroke-width="1"
+                    />
+                    <circle cx="119.0" cy="17" r="3.4" fill="#1F5673" />
+                    <circle cx="136.0" cy="17" r="3.4" fill="#1F5673" />
+                    <circle
+                      cx="164.33333333333334"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <circle
+                      cx="181.33333333333331"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <circle
+                      cx="192.66666666666669"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <circle
+                      cx="226.66666666666669"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <text
+                      x="0"
+                      y="21"
+                      font-size="10"
+                      fill="#6E6558"
+                      font-family="Menlo,monospace"
+                    >
+                      07:30
+                    </text>
+                    <text
+                      x="340"
+                      y="21"
+                      font-size="10"
+                      fill="#6E6558"
+                      text-anchor="end"
+                      font-family="Menlo,monospace"
+                    >
+                      17:00
+                    </text>
+                    <text x="34" y="32" font-size="9.5" fill="#8B8172">
+                      6 项安排 · 有安全提示
+                    </text>
+                  </svg>
+                </div>
+                <ul class="dcl">
+                  <li><time>07:30</time><span>Sanur 快艇出发</span></li>
+                  <li><time>09:00</time><span>Kelingking 精灵坠崖</span></li>
+                  <li><time>11:30</time><span>破碎海滩 → 天使浴池</span></li>
+                  <li><time>13:00</time><span>Crystal Bay 一带午饭</span></li>
+                  <li><time>14:00</time><span>Manta Point 浮潜</span></li>
+                  <li>
+                    <time>17:00</time
+                    ><span>快艇回 Sanur，晚餐 Junsei 烧鸟或步…</span>
+                  </li>
+                </ul>
+                <div class="dcf">
+                  <span class="dcs">🛏 Sanur 同一家连住，免搬行李</span
+                  ><span class="dce">🍽 打包早餐 · 午 Penida Colada ¥25…</span>
+                </div>
+                <div class="dcb"><span class="dcw">⚠ 有安全提示</span></div>
+              </article>
+              <article class="dc" data-day="d8">
+                <header><b>D8</b><em></em><i>拉布安巴焦</i><u>✈🌅</u></header>
+                <p class="dct">龙之门户：取现、洞穴、日落、夜市</p>
+                <div class="dcbar">
+                  <svg
+                    class="daybar"
+                    viewBox="0 0 340 34"
+                    role="img"
+                    aria-label="当日时间分布 上午 到 19:00"
+                  >
+                    <rect
+                      x="34"
+                      y="12"
+                      width="272"
+                      height="10"
+                      rx="5"
+                      fill="#E7DECB"
+                    />
+                    <rect
+                      x="102.0"
+                      y="12"
+                      width="147.33333333333331"
+                      height="10"
+                      fill="#FAF3E2"
+                    />
+                    <rect
+                      x="141.66666666666666"
+                      y="12"
+                      width="107.66666666666666"
+                      height="10"
+                      rx="5"
+                      fill="#1F5673"
+                      opacity=".18"
+                    />
+                    <line
+                      x1="102.0"
+                      y1="10"
+                      x2="102.0"
+                      y2="24"
+                      stroke="#D6CAB2"
+                      stroke-width="1"
+                    />
+                    <line
+                      x1="170.0"
+                      y1="10"
+                      x2="170.0"
+                      y2="24"
+                      stroke="#D6CAB2"
+                      stroke-width="1"
+                    />
+                    <line
+                      x1="238.0"
+                      y1="10"
+                      x2="238.0"
+                      y2="24"
+                      stroke="#D6CAB2"
+                      stroke-width="1"
+                    />
+                    <circle
+                      cx="141.66666666666666"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <circle
+                      cx="181.33333333333331"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <circle
+                      cx="198.33333333333331"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <circle
+                      cx="232.33333333333331"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <circle
+                      cx="249.33333333333331"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <text
+                      x="0"
+                      y="21"
+                      font-size="10"
+                      fill="#6E6558"
+                      font-family="Menlo,monospace"
+                    >
+                      09:30
+                    </text>
+                    <text
+                      x="340"
+                      y="21"
+                      font-size="10"
+                      fill="#6E6558"
+                      text-anchor="end"
+                      font-family="Menlo,monospace"
+                    >
+                      19:00
+                    </text>
+                    <text x="34" y="32" font-size="9.5" fill="#8B8172">
+                      5 项安排
+                    </text>
+                  </svg>
+                </div>
+                <ul class="dcl">
+                  <li>
+                    <time>上午</time><span>DPS→LBJ 上午班，入住放行李</span>
+                  </li>
+                  <li><time>13:00</time><span>第一件事取现金</span></li>
+                  <li><time>14:30</time><span>Rangko 洞</span></li>
+                  <li><time>17:30</time><span>Paradise Bar</span></li>
+                  <li><time>19:00</time><span>Kampung Ujung 海鲜夜市</span></li>
+                </ul>
+                <div class="dcf">
+                  <span class="dcs"
+                    >🛏 LBJ 两晚同一家可寄存行李：Komodo Lodg…</span
+                  ><span class="dce">🍽 午镇内简餐 · 晚夜市烤鱼 ¥18-59/人</span>
+                </div>
+                <div class="dcb"><span></span></div>
+              </article>
+              <article class="dc" data-day="d9">
+                <header>
+                  <b>D9-11</b><em></em><i>科摩多船宿 3D2N</i><u>⛴🦎</u>
+                </header>
+                <p class="dct">龙、粉沙滩、Padar 日出与 Manta</p>
+                <div class="dcbar">
+                  <svg
+                    class="daybar"
+                    viewBox="0 0 340 34"
+                    role="img"
+                    aria-label="当日时间分布 白天 到 傍晚"
+                  >
+                    <rect
+                      x="34"
+                      y="12"
+                      width="272"
+                      height="10"
+                      rx="5"
+                      fill="#E7DECB"
+                    />
+                    <rect
+                      x="102.0"
+                      y="12"
+                      width="147.33333333333331"
+                      height="10"
+                      fill="#FAF3E2"
+                    />
+                    <rect
+                      x="90.66666666666667"
+                      y="12"
+                      width="141.66666666666663"
+                      height="10"
+                      rx="5"
+                      fill="#C75B39"
+                      opacity=".18"
+                    />
+                    <line
+                      x1="102.0"
+                      y1="10"
+                      x2="102.0"
+                      y2="24"
+                      stroke="#D6CAB2"
+                      stroke-width="1"
+                    />
+                    <line
+                      x1="170.0"
+                      y1="10"
+                      x2="170.0"
+                      y2="24"
+                      stroke="#D6CAB2"
+                      stroke-width="1"
+                    />
+                    <line
+                      x1="238.0"
+                      y1="10"
+                      x2="238.0"
+                      y2="24"
+                      stroke="#D6CAB2"
+                      stroke-width="1"
+                    />
+                    <circle
+                      cx="158.66666666666666"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <circle
+                      cx="90.66666666666667"
+                      cy="17"
+                      r="3.4"
+                      fill="#C75B39"
+                    />
+                    <circle
+                      cx="192.66666666666669"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <circle
+                      cx="96.33333333333333"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <circle
+                      cx="232.33333333333331"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <text
+                      x="0"
+                      y="21"
+                      font-size="10"
+                      fill="#6E6558"
+                      font-family="Menlo,monospace"
+                    >
+                      05:00
+                    </text>
+                    <text
+                      x="340"
+                      y="21"
+                      font-size="10"
+                      fill="#6E6558"
+                      text-anchor="end"
+                      font-family="Menlo,monospace"
+                    >
+                      17:30
+                    </text>
+                    <text x="34" y="32" font-size="9.5" fill="#8B8172">
+                      5 项安排 · 早起 · 有安全提示
+                    </text>
+                  </svg>
+                </div>
+                <ul class="dcl">
+                  <li>
+                    <time>白天</time><span>Kelor 岛 → Rinca/科摩多岛看龙</span>
+                  </li>
+                  <li><time>05:00</time><span>Padar 岛日出</span></li>
+                  <li>
+                    <time>午后</time><span>Manta Point → Taka Makas…</span>
+                  </li>
+                  <li><time>清晨</time><span>最后一轮浮潜，午后回港</span></li>
+                  <li>
+                    <time>傍晚</time
+                    ><span>Meruorah 泳池瘫平，或再刷一次夜市</span>
+                  </li>
+                </ul>
+                <div class="dcf">
+                  <span class="dcs">🛏 船宿 ×2 晚 → 回 LBJ 同一家 ×1</span
+                  ><span class="dce"
+                    >🍽 船餐全包：三餐现做+零食+咖啡茶水；印尼家常+沿途现…</span
+                  >
+                </div>
+                <div class="dcb"><span class="dcw">⚠ 有安全提示</span></div>
+              </article>
+              <article class="dc" data-day="d12">
+                <header><b>D12</b><em></em><i>乌鲁瓦图</i><u>✈🔥</u></header>
+                <p class="dct">断崖火舞与沙滩海鲜的巴厘压轴夜</p>
+                <div class="dcbar">
+                  <svg
+                    class="daybar"
+                    viewBox="0 0 340 34"
+                    role="img"
+                    aria-label="当日时间分布 中午 到 19:30"
+                  >
+                    <rect
+                      x="34"
+                      y="12"
+                      width="272"
+                      height="10"
+                      rx="5"
+                      fill="#E7DECB"
+                    />
+                    <rect
+                      x="102.0"
+                      y="12"
+                      width="147.33333333333331"
+                      height="10"
+                      fill="#FAF3E2"
+                    />
+                    <rect
+                      x="170.0"
+                      y="12"
+                      width="85.0"
+                      height="10"
+                      rx="5"
+                      fill="#1F5673"
+                      opacity=".18"
+                    />
+                    <line
+                      x1="102.0"
+                      y1="10"
+                      x2="102.0"
+                      y2="24"
+                      stroke="#D6CAB2"
+                      stroke-width="1"
+                    />
+                    <line
+                      x1="170.0"
+                      y1="10"
+                      x2="170.0"
+                      y2="24"
+                      stroke="#D6CAB2"
+                      stroke-width="1"
+                    />
+                    <line
+                      x1="238.0"
+                      y1="10"
+                      x2="238.0"
+                      y2="24"
+                      stroke="#D6CAB2"
+                      stroke-width="1"
+                    />
+                    <circle cx="170.0" cy="17" r="3.4" fill="#1F5673" />
+                    <circle cx="221.0" cy="17" r="3.4" fill="#1F5673" />
+                    <circle cx="238.0" cy="17" r="3.4" fill="#1F5673" />
+                    <circle cx="255.0" cy="17" r="3.4" fill="#1F5673" />
+                    <text
+                      x="0"
+                      y="21"
+                      font-size="10"
+                      fill="#6E6558"
+                      font-family="Menlo,monospace"
+                    >
+                      12:00
+                    </text>
+                    <text
+                      x="340"
+                      y="21"
+                      font-size="10"
+                      fill="#6E6558"
+                      text-anchor="end"
+                      font-family="Menlo,monospace"
+                    >
+                      19:30
+                    </text>
+                    <text x="34" y="32" font-size="9.5" fill="#8B8172">
+                      4 项安排
+                    </text>
+                  </svg>
+                </div>
+                <ul class="dcl">
+                  <li><time>中午</time><span>LBJ→DPS，入住金巴兰</span></li>
+                  <li><time>16:30</time><span>乌鲁瓦图断崖庙</span></li>
+                  <li><time>18:00</time><span>Kecak 火舞</span></li>
+                  <li><time>19:30</time><span>金巴兰海鲜烧烤</span></li>
+                </ul>
+                <div class="dcf">
+                  <span class="dcs">🛏 Keraton Jimbaran ¥550-750（…</span
+                  ><span class="dce">🍽 海鲜 set menu 人均 IDR 25-50万 …</span>
+                </div>
+                <div class="dcb"><span></span></div>
+              </article>
+              <article class="dc" data-day="d13">
+                <header>
+                  <b>D13</b><em></em><i>乌鲁瓦图 → 雅加达</i><u>🏖✈</u>
+                </header>
+                <p class="dct">睡到自然醒，海滩泡到日落前</p>
+                <div class="dcbar">
+                  <svg
+                    class="daybar"
+                    viewBox="0 0 340 34"
+                    role="img"
+                    aria-label="当日时间分布 上午 到 深夜"
+                  >
+                    <rect
+                      x="34"
+                      y="12"
+                      width="272"
+                      height="10"
+                      rx="5"
+                      fill="#E7DECB"
+                    />
+                    <rect
+                      x="102.0"
+                      y="12"
+                      width="147.33333333333331"
+                      height="10"
+                      fill="#FAF3E2"
+                    />
+                    <rect
+                      x="141.66666666666666"
+                      y="12"
+                      width="153.00000000000003"
+                      height="10"
+                      rx="5"
+                      fill="#1F5673"
+                      opacity=".18"
+                    />
+                    <line
+                      x1="102.0"
+                      y1="10"
+                      x2="102.0"
+                      y2="24"
+                      stroke="#D6CAB2"
+                      stroke-width="1"
+                    />
+                    <line
+                      x1="170.0"
+                      y1="10"
+                      x2="170.0"
+                      y2="24"
+                      stroke="#D6CAB2"
+                      stroke-width="1"
+                    />
+                    <line
+                      x1="238.0"
+                      y1="10"
+                      x2="238.0"
+                      y2="24"
+                      stroke="#D6CAB2"
+                      stroke-width="1"
+                    />
+                    <circle
+                      cx="141.66666666666666"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <circle
+                      cx="181.33333333333331"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <circle
+                      cx="215.33333333333331"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <circle
+                      cx="294.6666666666667"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <text
+                      x="0"
+                      y="21"
+                      font-size="10"
+                      fill="#6E6558"
+                      font-family="Menlo,monospace"
+                    >
+                      09:30
+                    </text>
+                    <text
+                      x="340"
+                      y="21"
+                      font-size="10"
+                      fill="#6E6558"
+                      text-anchor="end"
+                      font-family="Menlo,monospace"
+                    >
+                      23:00
+                    </text>
+                    <text x="34" y="32" font-size="9.5" fill="#8B8172">
+                      4 项安排 · 有安全提示
+                    </text>
+                  </svg>
+                </div>
+                <ul class="dcl">
+                  <li><time>上午</time><span>Melasti Beach</span></li>
+                  <li><time>13:00</time><span>Single Fin</span></li>
+                  <li>
+                    <time>16:00</time
+                    ><span>spa 收尾 → 去机场，晚班 DPS→CGK</span>
+                  </li>
+                  <li>
+                    <time>深夜</time><span>回到 T3，胶囊 transit 价过夜</span>
+                  </li>
+                </ul>
+                <div class="dcf">
+                  <span class="dcs">🛏 CGK T3：Digital 胶囊（transit …</span
+                  ><span class="dce">🍽 午 Single Fin · 晚 T3 24h 快餐</span>
+                </div>
+                <div class="dcb"><span class="dcw">⚠ 有安全提示</span></div>
+              </article>
+              <article class="dc" data-day="d14">
+                <header><b>D14</b><em></em><i>回国</i><u>✈🏠</u></header>
+                <p class="dct">最后一顿印尼菜，午后起飞</p>
+                <div class="dcbar">
+                  <svg
+                    class="daybar"
+                    viewBox="0 0 340 34"
+                    role="img"
+                    aria-label="当日时间分布 上午 到 午后"
+                  >
+                    <rect
+                      x="34"
+                      y="12"
+                      width="272"
+                      height="10"
+                      rx="5"
+                      fill="#E7DECB"
+                    />
+                    <rect
+                      x="102.0"
+                      y="12"
+                      width="147.33333333333331"
+                      height="10"
+                      fill="#FAF3E2"
+                    />
+                    <rect
+                      x="141.66666666666666"
+                      y="12"
+                      width="51.00000000000003"
+                      height="10"
+                      rx="5"
+                      fill="#1F5673"
+                      opacity=".18"
+                    />
+                    <line
+                      x1="102.0"
+                      y1="10"
+                      x2="102.0"
+                      y2="24"
+                      stroke="#D6CAB2"
+                      stroke-width="1"
+                    />
+                    <line
+                      x1="170.0"
+                      y1="10"
+                      x2="170.0"
+                      y2="24"
+                      stroke="#D6CAB2"
+                      stroke-width="1"
+                    />
+                    <line
+                      x1="238.0"
+                      y1="10"
+                      x2="238.0"
+                      y2="24"
+                      stroke="#D6CAB2"
+                      stroke-width="1"
+                    />
+                    <circle
+                      cx="141.66666666666666"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <circle cx="170.0" cy="17" r="3.4" fill="#1F5673" />
+                    <circle
+                      cx="192.66666666666669"
+                      cy="17"
+                      r="3.4"
+                      fill="#1F5673"
+                    />
+                    <text
+                      x="0"
+                      y="21"
+                      font-size="10"
+                      fill="#6E6558"
+                      font-family="Menlo,monospace"
+                    >
+                      09:30
+                    </text>
+                    <text
+                      x="340"
+                      y="21"
+                      font-size="10"
+                      fill="#6E6558"
+                      text-anchor="end"
+                      font-family="Menlo,monospace"
+                    >
+                      14:00
+                    </text>
+                    <text x="34" y="32" font-size="9.5" fill="#8B8172">
+                      3 项安排
+                    </text>
+                  </svg>
+                </div>
+                <ul class="dcl">
+                  <li>
+                    <time>上午</time
+                    ><span>酒店早餐、收拾，起飞前 3h 到航站楼</span>
+                  </li>
+                  <li>
+                    <time>12:00</time
+                    ><span>T3 国际区吃最后一顿 Nasi Padang</span>
+                  </li>
+                  <li>
+                    <time>午后</time><span>起飞回国，转机后次日凌晨到家</span>
+                  </li>
+                </ul>
+                <div class="dcf"></div>
+                <div class="dcb"><span></span></div>
+              </article>
+            </div>
+            <div class="dots" id="dots">
+              <i data-i="0"></i><i data-i="1"></i><i data-i="2"></i
+              ><i data-i="3"></i><i data-i="4"></i><i data-i="5"></i
+              ><i data-i="6"></i><i data-i="7"></i><i data-i="8"></i
+              ><i data-i="9"></i>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script>
+      (function () {
+        var deck = document.getElementById('deck'),
+          dots = document.getElementById('dots');
+        if (!deck) return;
+        var cards = [].slice.call(deck.querySelectorAll('.dc'));
+        var ds = dots ? [].slice.call(dots.querySelectorAll('i')) : [];
+        function sync() {
+          var mid = deck.scrollLeft + deck.clientWidth / 2,
+            best = 0,
+            bd = 1e9;
+          cards.forEach(function (c, i) {
+            var cm = c.offsetLeft + c.offsetWidth / 2,
+              d = Math.abs(cm - mid);
+            if (d < bd) {
+              bd = d;
+              best = i;
+            }
+          });
+          ds.forEach(function (d, i) {
+            d.classList.toggle('on', i === best);
+          });
+        }
+        deck.addEventListener(
+          'scroll',
+          function () {
+            window.requestAnimationFrame(sync);
+          },
+          { passive: true },
+        );
+        ds.forEach(function (d, i) {
+          d.addEventListener('click', function () {
+            cards[i].scrollIntoView({
+              behavior: 'smooth',
+              inline: 'center',
+              block: 'nearest',
+            });
+          });
+        });
+        // iframe sandbox 无 same-origin，锚点必须 JS 跳
+        deck.addEventListener('click', function (e) {
+          var b = e.target.closest('.dcgo');
+          if (!b) return;
+          var t = document.getElementById(b.dataset.gotoDay);
+          if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        sync();
+      })();
+    </script>
+  </body>
 </html>

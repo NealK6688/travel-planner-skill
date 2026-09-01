@@ -50,3 +50,16 @@
 - `民宿优先` → 不查酒店区域，查 Airbnb / boutique B&B 区域
 - `夜猫子` → 优先 evening / nightlife，跳过 sunrise hikes
 - `mid-range` 预算 → 跳过 luxury resorts，不堆 backpacker hostels
+
+## 免 key 数据源（脚本可直接查，优先于烧搜索预算）
+
+以下接口无需注册/key，能用脚本查的不要用搜索查（省预算、可复现）：
+
+| 数据 | 接口 | 备注 |
+|---|---|---|
+| 法定节假日 | `date.nager.at/api/v3/PublicHolidays/{年}/{国家码}` | 查目的地假日冲突（景点关门/人挤人/涨价）必用 |
+| 天气（历史+预报） | `open-meteo.com` | 出行月份的气温/降水概率，装备清单据此出 |
+| 日出日落 | `api.sunrise-sunset.org/json?lat=&lng=&date=` | 排日出/日落景点时用真实时刻，不要拍脑袋 |
+| 汇率 | `frankfurter.dev` → 兜底 `open.er-api.com/v6/latest/{基准}` | ⚠️ **坑**：frankfurter 只覆盖 ~30 主流币种，**冷门币种（VND/MAD/EGP…）不是报错而是从 200 响应里静默消失**（`symbols=VND,USD` 只回 USD）。**必须检查返回对象里有没有你要的键**，没有就换 er-api。产出里写明用了哪个源+汇率日期 |
+| 地理编码 | Nominatim（OpenStreetMap） | 限 1 请求/秒，带 User-Agent，结果缓存 |
+| 机票价格参考 | Google Flights（可经 `fast-flights` 类库查询） | 本 skill 不做完整比价管线；需要时查个参考价并标"以预订页实价为准" |

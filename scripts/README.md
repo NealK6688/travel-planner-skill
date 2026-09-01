@@ -5,10 +5,10 @@
 
 ## 内容/数据（原有）
 
-| 脚本 | 作用 |
-|---|---|
-| `travel_db.py` | 偏好/行程/锁定持久化（`$TRAVEL_PLANNER_HOME`，缺省 `~/.travel_planner/`）；`lock/unlock/locked` 支撑修改闭环 |
-| `plan_generator.py` | 确定性计算：预算分解 / 装备清单 / 准备 timeline。**缺输入 ValueError**（特性）；不生成行程内容 |
+| 脚本                | 作用                                                                                                         |
+| ------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `travel_db.py`      | 偏好/行程/锁定持久化（`$TRAVEL_PLANNER_HOME`，缺省 `~/.travel_planner/`）；`lock/unlock/locked` 支撑修改闭环 |
+| `plan_generator.py` | 确定性计算：预算分解 / 装备清单 / 准备 timeline。**缺输入 ValueError**（特性）；不生成行程内容               |
 
 ## HTML 交付管线（第 8 步用）
 
@@ -29,22 +29,24 @@
 ```
 
 **交付统一走 `deliver.py`**，别手工拼发布命令：
+
 ```bash
 python3 deliver.py <攻略.html> --title "X攻略"    # 单页，自动探测→直发飞书或退回HTML
 python3 deliver.py <blocks目录/> --title "X攻略"   # 多块有序
 python3 deliver.py <攻略.html> --check            # 只探测能力不发布
 ```
+
 它探测 feishu-cli / lark-cli / 环境变量任一凭据，有则直发妙笔BOX 返回 docx 链接，无则退回 HTML 文件路径（不崩溃）。
 
-| 脚本 | 档位 | 说明 |
-|---|---|---|
-| `make_map.py` | 引擎通用/数据换 | 纯标准库自绘 SVG 地图（投影/裁剪/比例尺/指北针）。**先跑 fetch_coastline** |
-| `fetch_coastline.py` | 通用 | make_map 的地理数据前置（Overpass 岸线 + Natural Earth）。内陆可 `--skip-ne` |
-| `add_booking_links.py` | URL 构造器通用 | `ctrip()/booking()/airbnb()` 直接可用；数据走 `hotels.json` |
-| `build_feishu_doc.py` | 有序多块发布器 | ⚠️ 官方 publish_feishu_box.py 硬编码 `index:0`，多块会**倒序**；多块必用本脚本 |
-| `split_blocks.py` | 参考 | 拆单页为独立块；section-id 映射需按新模板改 |
-| `find_spot_photos.py` | 可选 | 按坐标从 Wikimedia Commons 找景点候选图 |
-| `contact_sheet.py` | 可选 | 候选图拼联系表供人工选 |
+| 脚本                   | 档位            | 说明                                                                           |
+| ---------------------- | --------------- | ------------------------------------------------------------------------------ |
+| `make_map.py`          | 引擎通用/数据换 | 纯标准库自绘 SVG 地图（投影/裁剪/比例尺/指北针）。**先跑 fetch_coastline**     |
+| `fetch_coastline.py`   | 通用            | make_map 的地理数据前置（Overpass 岸线 + Natural Earth）。内陆可 `--skip-ne`   |
+| `add_booking_links.py` | URL 构造器通用  | `ctrip()/booking()/airbnb()` 直接可用；数据走 `hotels.json`                    |
+| `build_feishu_doc.py`  | 有序多块发布器  | ⚠️ 官方 publish_feishu_box.py 硬编码 `index:0`，多块会**倒序**；多块必用本脚本 |
+| `split_blocks.py`      | 参考            | 拆单页为独立块；section-id 映射需按新模板改                                    |
+| `find_spot_photos.py`  | 可选            | 按坐标从 Wikimedia Commons 找景点候选图                                        |
+| `contact_sheet.py`     | 可选            | 候选图拼联系表供人工选                                                         |
 
 ## 依赖
 

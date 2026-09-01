@@ -50,6 +50,7 @@ description: >
 - **规则 8：做 HTML 严守"骨架复用、皮肤重做"。** 用户要"好看/发同行/单页/精美文档"时走 Step 8（`references/html-delivery.md`）。**这是本 skill 内化的硬约束（不依赖任何外部规范）**：可复用的是**结构**（信息架构 / 一屏一天 / 约束时间轴手法 / 地点色系统的用法 / 配色推导方法）；**必须每个目的地重做的是视觉皮肤**（具体配色、母题、图标）。范例在 `references/examples/`，**只读它学骨架，严禁照抄它的配色与母题**——照抄不同目的地=千篇一律套模板，是本 skill 明令禁止的头号反模式。
 - **规则 9：缺关键输入 = 追问或显式标"待定"，禁止编默认值。** 天数、预算数额、币种、是否含大交通、抵达/离开时刻是决策性输入：缺了就问（受一轮 ≤3 问约束），问不到就在产出里显式标"待定"。脚本对缺失输入直接 `ValueError`（预算/装备/时间线三个函数都会）——**报错是特性**：宁可停下来问，不可默默按"7 天 / 预算 0"生成看似完整的假产出。
 - **规则 10：修改走"锁定 + 局部重排"。** 用户确认或已预订的安排，立即 `python3 scripts/travel_db.py lock <trip_id> "<内容>"` 锁定。之后任何修改请求：① 先 `locked <trip_id>` 读锁定清单 ② **只重排未锁定部分，锁定项一字不动** ③ 回复说明改了什么、为什么、连带影响（如换景点导致当天交通变化）。数据层兜底：`update_trip()` 拒绝覆盖 `locked` 字段，解锁只能显式 `unlock`。
+- **规则 11：核实工作设预算上限，耗尽即带标交付。** 需要大量搜索核实时（多城市、并行子任务），给每个核实任务设明确的搜索次数上限（主流程 ~20 次；派出去的每个子任务在其指令里写死 ≤8 次——**无上限的调研任务会挂死并烧钱**）。预算耗尽 → **对未核实项显式标"待核实"后照常交付**，不要为凑齐核实无限挖下去。这与规则 7/7b 的降级路径同构：诚实的"待核"标记优于迟到的完美。
 
 ## Gotchas
 
@@ -66,18 +67,26 @@ description: >
 
 ## 工作流程
 
-| Step | 任务 | 命令 / 参考 |
-|------|------|------|
-| 1 | 查偏好初始化状态 | `python3 scripts/travel_db.py is_initialized` |
-| 2 | 渐进式补齐偏好（不做问卷，一轮 ≤3 问） | `references/preference-fields.md` |
-| 3 | 核对行程输入合同（抵离时刻 / 出发地 / 人数 / 币种 / 硬约束） | `references/trip-info-fields.md` |
-| 4 | 搜索目的地最新信息（10 主题） | `references/destination-research.md` |
-| 5 | 生成完整产出（日程 / 预算 / 清单 / 禁忌 / 准备 timeline） | `references/plan-generation.md` |
-| 6 | 产出自查（交通 / 开放时间 / 预算加总 / 节奏 / 硬约束零违规） | `references/plan-generation.md` §产出自查 |
-| 7 | 用户确认后：存行程 + 锁定已确认项；再问是否沉淀偏好 | `travel_db.py add_trip / lock`（规则 10） |
-| **8** | **（可选）把 Step 5 内容做成 HTML 单页并交付** | `references/html-delivery.md` → `python3 scripts/deliver.py` |
+| Step  | 任务                                                         | 命令 / 参考                                                  |
+| ----- | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| 1     | 查偏好初始化状态                                             | `python3 scripts/travel_db.py is_initialized`                |
+| 2     | 渐进式补齐偏好（不做问卷，一轮 ≤3 问）                       | `references/preference-fields.md`                            |
+| 3     | 核对行程输入合同（抵离时刻 / 出发地 / 人数 / 币种 / 硬约束） | `references/trip-info-fields.md`                             |
+| 4     | 搜索目的地最新信息（10 主题）                                | `references/destination-research.md`                         |
+| 5     | 生成完整产出（日程 / 预算 / 清单 / 禁忌 / 准备 timeline）    | `references/plan-generation.md`                              |
+| 6     | 产出自查（交通 / 开放时间 / 预算加总 / 节奏 / 硬约束零违规） | `references/plan-generation.md` §产出自查                    |
+| 7     | 用户确认后：存行程 + 锁定已确认项；再问是否沉淀偏好          | `travel_db.py add_trip / lock`（规则 10）                    |
+| **8** | **（可选）把 Step 5 内容做成 HTML 单页并交付**               | `references/html-delivery.md` → `python3 scripts/deliver.py` |
 
 > **Step 8 何时做**：用户想要"好看的攻略 / 发给同行 / 精美文档 / 单页"时。**默认先给 markdown（Step 5）**，HTML 是升级交付，非每次必做。做时严守规则 8。
+
+## 快速模式（不跑全管线）
+
+不是每个请求都值得走完 8 步。以下三类**按需最小化执行**，几分钟内回答，不出整份攻略：
+
+- **空档填充**——"我在 X 附近有 2 小时"：给 2-3 个 15 分钟半径内的选项（一个景点 / 一顿吃的 / 一个能坐下的），各带步行时间、地图链接、折返 deadline，以及**唯一值得搜一次的事：确认它现在开着**。≤3 次搜索。
+- **单日行程**——"在罗马就一天怎么安排"：只跑 Step 4 的节假日冲突检查 + Step 5 的当日日程 + Step 6 自查；路线骨架、机票酒店全部跳过。这是「不是整趟旅行」里最常见的请求。
+- **临场重排**——"错过火车了 / 下暴雨"：按规则 10 只重建受影响的那一天，锁定项不动，只重新核实变动的交通衔接；不要整包重新生成。生成日程时预打的弹性标记（见 `plan-generation.md` §弹性标记）在这里兑现。
 
 ## 配套资源
 
@@ -102,17 +111,20 @@ $TRAVEL_PLANNER_HOME/            # 环境变量指定；缺省 = ~/.travel_plann
 ├── preferences.json             # 单一偏好（渐进式收集 + 慢慢演进）
 └── trips.json                   # 多个行程（idea / upcoming / current / past 四态）
 ```
+
 宿主可设 `TRAVEL_PLANNER_HOME` 把数据放到该 agent 的工作区内，实现多用户/多 agent 隔离。
 
 ## Evals
 
 **可运行测试**（`python3 tests/test_travel_db.py` + `python3 tests/test_plan_generator.py` + `python3 tests/test_security.py`，纯标准库）：
+
 - `test_travel_db.py` — 行为 + 隐私：偏好读写、行程 CRUD、锁定/解锁、`update_trip` 不可覆盖 locked、CLI 命令、文件权限 0700/0600、数据目录隔离、已删功能（含 stats/export）不复现
 - `test_plan_generator.py` — 输入校验：缺预算/天数/币种/气候/日期必须 `ValueError`；预算分解含 10-20% 应急预留；占位行程生成器已删不复现、脚本无 "to be customized" 残留
 - `test_security.py` — 安全边界：飞书 URL 白名单（7 种伪装全拒）、默认本地交付不读凭据、订票链接 XSS 转义、发布器不从 CWD 加载
 - 三者应全绿；改动脚本后先跑通再发布。
 
 **触发正例**（should_load）：
+
 - "下个月去 Barcelona 7 天，预算 2500 美金" → load 主流程
 - "推荐一个适合我的目的地" → load + 调偏好匹配
 - "我去东京玩，按我喜好规划下" → load
@@ -120,12 +132,14 @@ $TRAVEL_PLANNER_HOME/            # 环境变量指定；缺省 = ~/.travel_plann
 - "把这份攻略做成好看的单页发我" → load + Step 8 HTML 交付
 
 **负例**（should NOT load）：
+
 - "Tokyo 的签证怎么办" → 签证是确定性查询，用搜索
 - "帮我订机票" → 实际预订需专门工具
 - "某餐厅怎么样" → 单店评价，普通搜索即可
 - "我现在登机口在哪" → 实时航班查询，不在 scope
 
 **已知失败**（沉淀为规则/gotcha）：
+
 - ❌ 已存偏好还再问 → 规则 1
 - ❌ 通用攻略没贴偏好 → 规则 2
 - ❌ 每天 8 景点暴走 → 规则 3
