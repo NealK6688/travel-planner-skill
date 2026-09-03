@@ -62,4 +62,4 @@
 | 日出日落 | `api.sunrise-sunset.org/json?lat=&lng=&date=` | 排日出/日落景点时用真实时刻，不要拍脑袋 |
 | 汇率 | `frankfurter.dev` → 兜底 `open.er-api.com/v6/latest/{基准}` | ⚠️ **坑**：frankfurter 只覆盖 ~30 主流币种，**冷门币种（VND/MAD/EGP…）不是报错而是从 200 响应里静默消失**（`symbols=VND,USD` 只回 USD）。**必须检查返回对象里有没有你要的键**，没有就换 er-api。产出里写明用了哪个源+汇率日期 |
 | 地理编码 | Nominatim（OpenStreetMap） | 限 1 请求/秒，带 User-Agent，结果缓存 |
-| 机票价格参考 | Google Flights（可经 `fast-flights` 类库查询） | 本 skill 不做完整比价管线；需要时查个参考价并标"以预订页实价为准" |
+| 机票价格参考 | Google Flights 页面（或你宿主已有的机票查询工具） | 本 skill 不做完整比价管线、不引入任何抓取库；需要时查个参考价并标"以预订页实价为准" |

@@ -54,9 +54,16 @@
 
 ## 保存示例（用户认可后才存，见上方第 2 条）
 
+命令行（在 skill 根目录；JSON 对象写进文件或从 stdin 传入）：
+
+```bash
+python3 scripts/travel_db.py save_preferences --file prefs.json
+```
+
+Python（等价；片段假定在 skill 根目录运行）：
+
 ```python
-import sys
-sys.path.append('[SKILL_DIR]/scripts')
+import sys; sys.path.insert(0, 'scripts')
 from travel_db import save_preferences
 
 # 只存用户明确说过/纠正过的字段——不要为了填满 schema 而编造

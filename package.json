@@ -1,11 +1,16 @@
 {
   "name": "@ai-labs-claude-skills/travel-planner",
-  "version": "1.0.0",
-  "description": "Claude Agent Skill: personalized travel planner with preference memory + polished mobile HTML delivery",
-  "main": "index.js",
-  "files": [
-    "."
-  ],
+  "version": "1.1.0",
+  "description": "Agent skill (SKILL.md + Python stdlib scripts): personalized travel planner with preference memory and polished mobile HTML delivery. Not a Node module — there is no JS entry point; agents load SKILL.md directly.",
   "license": "MIT",
-  "author": "NealK6688"
+  "author": "NealK6688",
+  "repository": "github:NealK6688/travel-planner-skill",
+  "files": [
+    "SKILL.md",
+    "README.md",
+    "LICENSE",
+    "references/",
+    "scripts/",
+    "tests/"
+  ]
 }

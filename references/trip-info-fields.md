@@ -26,7 +26,17 @@
 
 ## `add_trip` 调用示例
 
+命令行（推荐，任何 agent 都能复制执行；在 skill 根目录）：
+
+```bash
+python3 scripts/travel_db.py add_trip --file trip.json --status current   # 打印 trip_id
+python3 scripts/travel_db.py lock <trip_id> "6/18 晚 Camp Nou 球赛门票已出，不可改期"
+```
+
+Python（等价；片段假定在 skill 根目录运行）：
+
 ```python
+import sys; sys.path.insert(0, 'scripts')
 from travel_db import add_trip, lock_item
 
 trip = {
@@ -36,10 +46,10 @@ trip = {
         "region": "Catalonia"
     },
     "origin": "Singapore",
-    "departure_date": "2025-06-15",
-    "arrival_time": "2025-06-15 14:30",     # 落地时刻 → D1 只有半天
-    "return_date": "2025-06-22",
-    "departure_time": "2025-06-22 10:05",   # 起飞时刻 → 最后一天基本没行程
+    "departure_date": "2027-06-15",
+    "arrival_time": "2027-06-15 14:30",     # 落地时刻 → D1 只有半天
+    "return_date": "2027-06-22",
+    "departure_time": "2027-06-22 10:05",   # 起飞时刻 → 最后一天基本没行程
     "duration_days": 7,                      # 由日期推导，不是独立问的
     "budget": {
         "total": 2500,

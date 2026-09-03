@@ -1,7 +1,7 @@
 # Step 8: HTML 单页交付（骨架方法论）
 
 > **这是本 skill 与"通用 LLM 给攻略"的核心差异之二**（差异之一是偏好反射）。
-> 第 5 步已产出 markdown 内容；本步把内容做成**移动端优先的 HTML 单页**并发布到飞书妙笔BOX。
+> 第 5 步已产出 markdown 内容；本步把内容做成**移动端优先的 HTML 单页**；是否再发布到飞书等文档平台是可选的独立动作（默认只本地交付）。
 >
 > **黄金范例**：`references/examples/indonesia-v2.html`（14 天印尼潜水攻略，广受好评的原件）。
 > 本文件是它"为什么好"的方法论提炼。**动手前先扫一眼范例的 `:root` / `.loc-*` / `.deck` / `.day` 四段 CSS + `make_map` 引擎**，再按本文规则为**新目的地**重做。
@@ -186,7 +186,9 @@
 
 - **引擎层（通用）**：`merc()` Web Mercator(图上方位角=真实方位角) / `haversine()`+`bearing()` 测地距离方位 / `dp()` Douglas-Peucker 抽稀 / `clip()` Sutherland-Hodgman 裁剪 / `stitch()` OSM way 拼环 / 每面板独立比例尺+指北针+经纬网。
 - **数据层（每目的地换）**：坐标常量、面板包围盒、航段列表 `legs`、配色 `C`。
-- ⚠️ **开箱即错点**：脚本假定 `/tmp` 已有三份预取 JSON（`osm_coast.json` Overpass 岸线 + `ne_land.json`/`ne_islands.json` Natural Earth）。**单跑必错**——先跑 `scripts/fetch_coastline.py <bbox>` 取数（见该脚本），或内陆目的地无岸线时跳过 coastline 只画 Natural Earth 陆块/纯路线。
+- ⚠️ **先取数再画图**：`make_map.py` 需要三份预取 JSON（`osm_coast.json` Overpass 岸线 + `ne_land.json`/`ne_islands.json` Natural Earth），缺文件会报错并告诉你该跑哪条命令——先跑 `python3 scripts/fetch_coastline.py --bbox <s,w,n,e>`（数据目录缺省为系统临时目录，可用 `TRAVEL_PLANNER_GEO_DIR` 或 `--out/--geo-dir` 指定）。**内陆目的地**：`fetch_coastline.py --bbox … --skip-osm` + `make_map.py --no-coast`，只画 Natural Earth 陆块和路线。
+- ⚠️ **数据层按目的地换**：坐标 / 面板包围盒 / 航段 / 配色集中在 `make_map.py` 顶部的 `DATA` 段（或用 `--data my-destination.json` 覆盖），随仓的是印尼示例数据，**换目的地必须整段替换**，别在印尼坐标上改。
+- ⚠️ **范例里的 `https://example.invalid/…` 是脱敏占位**：`references/examples/indonesia-v2.html` 的图片/链接已替换为占位地址，照抄 `<figure>` 块时必须换成你自己核实过的资源（规则 7b）。
 - **保留"真坐标"原则**：地图可量算（"任意两点距离方位可用比例尺+指北针量出"）是这份攻略可信度的来源，**别退回手画示意图**。
 
 ## 7. 妙笔BOX iframe 交互清单（照抄）
@@ -244,9 +246,9 @@ python3 scripts/deliver.py <攻略.html> --check                          # 只�
 
 `deliver.py` 行为：
 
-1. **默认本地交付**：不带 `--publish` 一律**只输出本地 HTML 路径，不上传任何外部平台**（隐私默认，防行程被自动外发）。交付前应由用户/agent 确认内容无敏感信息。
-2. **`--publish` 才推送**：显式确认后才探测凭据（feishu-cli / lark-cli / 环境变量任一）并推送——单页走单页发布器（含自动授权），多块走 `build_feishu_doc.py`（有序，避免多块倒序），打印文档链接。凭据只经**白名单环境变量**传给发布器（不传整个环境），发布器只从可信位置加载（不从当前工作目录）。
-3. **无凭据/无发布器 → 优雅降级**：打印 HTML 绝对路径 + 如何启用直发，**不崩溃**。
+1. **默认本地交付**：不带 `--publish` 一律**只输出本地 HTML 路径，不上传任何外部平台**（隐私默认，防行程被自动外发），退出码 0。交付前应由用户/agent 确认内容无敏感信息。
+2. **`--publish` 才推送**：显式确认后才探测凭据（feishu-cli / lark-cli / 环境变量任一）与 `FEISHU_BOX_COMPONENT_ID` 并推送——单页优先走宿主提供的单页发布器（含自动授权），没有就把单页当 1 块走 `build_feishu_doc.py`；多块一律走 `build_feishu_doc.py`（有序，避免多块倒序），打印文档链接。凭据只经**白名单环境变量**传给发布器（不传整个环境），发布器只从可信位置加载（不从当前工作目录）。
+3. **要求发布但条件不齐 → 明确失败，不装成功**：缺凭据 / 缺组件 id / 无发布器时打印 HTML 绝对路径 + 缺什么、怎么补，**退出码 2**；发布器执行失败退出码 3。agent 看到非零退出码不得向用户宣称"已发飞书"。先用 `--check` 探测（退出码恒 0）。
 
 **这是「可插拔交付器」设计**：飞书/妙笔BOX 是当前内置实现（`scripts/build_feishu_doc.py` + 宿主提供的单页发布器）。换平台（Notion / 飞书他租户 / 自建 CMS / 纯静态托管）只需替换发布器；核心 HTML 生成方法论（§1–§8）与交付平台完全解耦。
 

@@ -23,8 +23,8 @@
 1. **跨会话偏好记忆** — 饮食/住宿/作息/节奏/兴趣存本地库，渐进式收集（一轮 ≤3 问），第二次只问这次缺的
 2. **约束驱动 + 可修改** — 硬约束（已订航班/酒店、不可动日期）零违规；已确认项可 `lock` 锁定，改行程只重排未锁部分；缺关键输入（天数/预算/币种）时**报错追问而非默默编数**
 3. **完整产出** — 逐日行程 + 预算(带 10-20% 应急预留) + 装备清单 + 文化禁忌 + 出发前倒排 timeline（热门项标 "Book NOW"）
-   - **反幻觉三条硬规则**：车程/船程时间必须搜索核实、禁凭空估算（规则 7）；写进攻略的链接必须当场核实，核实不了只给搜索入口、**绝不编 URL**（规则 7b）；预算由代码硬加总，`分类合计 + 应急预留 == 总预算`，越界直接报错（规则 4，见 `scripts/plan_generator.py`）
-4. **可选的精致 HTML 单页** — 一屏一天信息架构、把领域硬约束画成"约束时间轴"（潜水禁飞/高原海拔/时差/签证时限）、每地点专属色系统、按目的地主题推导配色、等比例真地图、一键发布到文档平台
+   - **反幻觉三条硬规则**：车程/船程时间必须搜索核实、禁凭空估算（规则 7）；写进攻略的链接必须当场核实，核实不了只给搜索入口、**绝不编 URL**（规则 7b）；预算由代码硬加总，`分类合计 + 应急预留 == 总预算` 精确到分，缺预算/天数/币种直接报错（规则 4/9，见 `scripts/plan_generator.py`）
+4. **可选的精致 HTML 单页** — 一屏一天信息架构、把领域硬约束画成"约束时间轴"（潜水禁飞/高原海拔/时差/签证时限）、每地点专属色系统、按目的地主题推导配色、等比例真地图；可选发布到飞书文档（需租户配置，且必须显式 `--publish`）
 
 ## 快速开始
 
@@ -54,9 +54,9 @@ references/
 scripts/
   ├── travel_db.py           # 偏好/行程/锁定持久化
   ├── plan_generator.py      # 预算/装备/timeline 计算（缺输入报错，不生成行程）
-  ├── deliver.py             # ★ 统一交付入口（探测凭据→发文档/退回HTML，不崩）
-  ├── make_map.py            # 等比例地图 SVG 引擎（纯标准库）
-  ├── fetch_coastline.py     # 地图地理数据前置
+  ├── deliver.py             # ★ 统一交付入口（默认本地交付；--publish 才上传，缺配置退出码 2 并说明）
+  ├── make_map.py            # 等比例地图 SVG 引擎（纯标准库；顶部 DATA 段 / --data 按目的地换数据）
+  ├── fetch_coastline.py     # 地图地理数据前置（内陆加 --skip-osm）
   ├── build_feishu_doc.py    # 有序多块文档发布器
   ├── add_booking_links.py   # 住宿卡订票链接
   ├── split_blocks.py        # 拆单页为独立块
@@ -77,11 +77,13 @@ scripts/
 | 变量                                           | 作用                                | 缺省                           |
 | ---------------------------------------------- | ----------------------------------- | ------------------------------ |
 | `TRAVEL_PLANNER_HOME`                          | 偏好/行程数据目录                   | `~/.travel_planner/`           |
-| `FEISHU_APP_ID` / `FEISHU_APP_SECRET`          | 飞书发布凭据                        | 读 `~/.feishu-cli/config.yaml` |
-| `FEISHU_BOX_COMPONENT_ID`                      | 妙笔BOX 组件 id（发飞书 HTML 必填） | —                              |
+| `FEISHU_APP_ID` / `FEISHU_APP_SECRET`          | 飞书发布凭据（仅 `--publish` / `--check` 时读取） | 读 `~/.feishu-cli/config.yaml` 或 `~/.lark-cli/config.json` |
+| `FEISHU_BOX_COMPONENT_ID`                      | 飞书 HTML 组件（妙笔BOX）的组件 id，**租户特定**，需由租户管理员提供；走 `build_feishu_doc.py` 路线（多块，或没有单页发布器时的单页）必填，`deliver.py --check` 会检查 | —（缺失时 `--publish` 退出码 2） |
 | `FEISHU_OWNER_OPENID`                          | 文档授权对象                        | 不额外授权                     |
 | `FEISHU_BASE_URL` / `FEISHU_DOC_URL_PREFIX`    | 换 larksuite/自建时改               | 飞书国内                       |
-| `PUBLISH_FEISHU_BOX` / `TRAVEL_PUBLISHER_DIRS` | 单页发布器位置                      | 无凭据即退回 HTML              |
+| `PUBLISH_FEISHU_BOX` / `TRAVEL_PUBLISHER_DIRS` | 可选的单页发布器位置；没有时单页自动走 `build_feishu_doc.py` | 无                    |
+| `TRAVEL_PLANNER_GEO_DIR`                       | 地图地理数据目录                    | 系统临时目录                   |
+| `TRAVEL_PLANNER_UA`                            | 取数脚本的 User-Agent               | `travel-planner-skill/1.0 (+repo)` |
 
 **换交付平台**（Notion / 自建 CMS / 静态托管）：核心 HTML 生成与交付平台解耦，只需替换发布器。详见 `references/html-delivery.md`。
 

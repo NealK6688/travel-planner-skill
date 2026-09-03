@@ -40,6 +40,7 @@ Notes: {预订提醒等}
 调用：
 
 ```python
+import sys; sys.path.insert(0, 'scripts')   # 片段假定在 skill 根目录运行
 from plan_generator import calculate_budget_breakdown
 
 budget = calculate_budget_breakdown(
@@ -49,7 +50,14 @@ budget = calculate_budget_breakdown(
     currency="USD"   # 必填。预算 ≤0 / 天数 ≤0 / 币种缺失都会 ValueError → 回去问用户
 )
 # reserve 默认 15%（可传 reserve_rate=0.10~0.20）从总预算内先扣，分类只分剩余；
-# 分类合计 + reserve = 总预算——预算是硬约束，产出里必须展示 reserve
+# 分类合计 + reserve == 总预算，代码精确到分校验——预算是硬约束，产出里必须展示 reserve
+
+# 按目的地调占比：传 allocations（五类合计必须 = 1，否则 ValueError）
+budget_tokyo = calculate_budget_breakdown(
+    total_budget=2500, num_days=7, currency="USD",
+    allocations={"accommodation": 0.30, "food": 0.30, "activities": 0.25,
+                 "transportation": 0.10, "miscellaneous": 0.05},
+)
 ```
 
 默认分配：
@@ -75,6 +83,7 @@ budget = calculate_budget_breakdown(
 调用：
 
 ```python
+import sys; sys.path.insert(0, 'scripts')
 from plan_generator import generate_packing_checklist
 
 checklist = generate_packing_checklist(
@@ -84,18 +93,21 @@ checklist = generate_packing_checklist(
 )
 ```
 
-输出 3 类：
+输出 5 类，固定顺序、同样输入结果稳定（`essentials` / `clothing` / `toiletries` / `technology` / `activities`）：
 
 ```
 ESSENTIALS:
-- 护照 / 签证 / 保险 / 信用卡 / 充电器 / 转换器 / 药品 ...
+- 护照 / 签证 / 保险 / 信用卡 / 药品 / 复印件 ...
 
-CLOTHING (按季节 / 气候):
-- 衣物数量 = ceil(duration / 7) * 5 + 1-2 件正式
+CLOTHING (按季节 / 气候 + 天数):
+- Tops x{n}（规则：ceil(duration / 7) * 5，每周洗一次）+ 正式/体面装 1-2 套
 - 包含 swimsuit / 防晒 / 防雨 / 鞋
 
+TOILETRIES / TECHNOLOGY:
+- 洗漱与个护 / 充电器、转换器、充电宝、相机
+
 ACTIVITIES (按 trip_activities):
-- Day backpack / 水壶 / 相机
+- Day backpack / 水壶
 - 活动专属：游泳 → beach towel；徒步 → 登山鞋
 ```
 
@@ -124,21 +136,23 @@ SAFETY TIPS:
 调用：
 
 ```python
+import sys; sys.path.insert(0, 'scripts')
 from plan_generator import generate_pre_trip_checklist
 
 prep_checklist = generate_pre_trip_checklist(
     destination_country="Spain",
-    departure_date="2025-06-15"   # 需 ISO 日期；缺失/格式错/已过期都 ValueError
+    departure_date="2027-06-15"   # ISO 日期（带时刻/时区的 ISO 串也可）；缺失/格式错/已过期都 ValueError
 )
 ```
 
-输出 5 个时间点：
+按"距出发天数"输出最多 6 个时间点（每项带 `threshold_days`；距离不够的桶自动省略，出发前一天的桶永远在）：
 
-- **2 months before**：订机票 / 酒店 / 保险 / 查护照
-- **1 month before**：预订热门活动（Sagrada Familia 等）/ 通知银行 / 国际漫游
-- **2 weeks before**：确认 reservations / 兑换货币 / 准备装备清单
-- **1 week before**：值机 / 装行李 / 下载离线地图
-- **Day before**：检查行程 / 准备随身行李 / 多重闹钟
+- **3 months before**（≥90 天）：查目的地签证要求 / 护照有效期 / 定预算
+- **2 months before**（≥60 天）：订机票 / 酒店 / 保险
+- **1 month before**（≥30 天）：预订热门活动（Sagrada Familia 等）/ 通知银行 / 国际漫游
+- **2 weeks before**（≥14 天）：确认 reservations / 兑换货币 / 准备装备清单
+- **1 week before**（≥7 天）：值机 / 装行李 / 下载离线地图
+- **Day before departure**：检查行程 / 准备随身行李 / 多重闹钟
 
 ## 产出自查（Step 6，交付前必跑）
 

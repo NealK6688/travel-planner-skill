@@ -4,7 +4,8 @@ description: >
   Load when user plans a trip — 旅游攻略 / 行程规划 / 目的地建议 / 预算管理 / "去 X 几天" / "怎么玩".
   Reflects user's saved preferences (饮食 / 住宿 / 作息 / 兴趣), generates day-by-day itinerary
   with budget, packing list, cultural notes, and an optional polished mobile HTML single-page.
-  Do NOT load for: 签证办理 / 机票预订 / 单店餐厅评价 / 实时航班查询.
+  Also load for quick modes: "附近有 2 小时怎么打发" / "在 X 只待一天怎么安排" /
+  "错过火车了 / 下雨了，帮我重排今天". Do NOT load for: 签证办理 / 机票预订 / 单店餐厅评价 / 实时航班查询.
 ---
 
 # travel-planner — 个性化旅游规划
@@ -12,6 +13,7 @@ description: >
 > **本 skill 面向任意 agent / LLM（含非 SOTA 模型），自包含、不依赖任何特定宿主文件。**
 > 命令均可直接复制执行；工具/环境不可用时按各处「降级」继续，**不要因缺某项而罢工**。
 > 所有命令假定当前目录 = 本 skill 根目录；否则把 `scripts/` 换成脚本实际路径。
+> 文档里的 Python 片段同样假定在 skill 根目录运行，且都以 `import sys; sys.path.insert(0, 'scripts')` 开头——不加这一行会 `ModuleNotFoundError`。
 
 ## 核心判断
 
@@ -35,14 +37,14 @@ description: >
 - **规则 0：先主动调用你宿主的记忆工具查用户旅行偏好，再开始收集（最小化读取）。** 你（执行本 skill 的 agent）通常有一套读取用户长期记忆的能力——**开始问任何偏好之前，先主动查用户已知的旅行偏好**，但**只查以下非敏感类别**：饮食口味/忌口、住宿类型、出行节奏、作息、兴趣、去过的地方。
   - 用你宿主环境提供的记忆工具，例如：HappyClaw 用 `workspace_memory_search`（关键词如"旅行/饮食/住宿/作息"）或读工作区 `CLAUDE.md`；Claude Code 读 `CLAUDE.md` 记忆；其他平台用你自己的 memory / 用户档案工具。**用哪个由你的运行环境决定，skill 不限定**。
   - **⛔ 敏感类别不主动扒**：健康状况、无障碍需求、过敏（医疗性）、同行人的身份/关系/性别、宗教等——**不要主动去记忆里搜这些**。它们只在**用户本次对话主动提及**时才纳入本次规划，且**不写入长期偏好库**（除非用户明确要求记住）。
-  - 查到的（非敏感）偏好用 `python3 scripts/travel_db.py`（或直接写 `preferences.json`）预填，**只对仍缺失的字段提问，不要重复问已有的**。
+  - 查到的（非敏感）偏好用 `python3 scripts/travel_db.py save_preferences --file prefs.json`（JSON 对象；也可从 stdin 读）预填，**只对仍缺失的字段提问，不要重复问已有的**。
   - **非破坏**：记忆里的偏好只用于预填空缺；用户本次明确说的话优先级最高，绝不用旧记忆覆盖。
   - **数据最小化**：`preferences.json` 是明文本地存储。只存做行程规划**必需**的偏好；不要把健康/医疗/关系等敏感信息落盘到偏好库。
   - **降级**：你的宿主没有任何记忆工具 → 跳过本步，走规则 1 正常询问。不要假设记忆存在某个固定文件路径。
 - **规则 1：渐进式收集，先交付后沉淀。** 第一次先跑 `python3 scripts/travel_db.py is_initialized`。无偏好 → 按规则 0 预填后**不做问卷**，只对真正改变方案的缺口追问，**一轮最多 3 个问题**（见 `references/preference-fields.md`）；先交付行程，用户认可后再问"要不要记住 X"。有偏好 → 直接核对行程必要信息（输入合同见 `references/trip-info-fields.md`，含抵离时刻/出发地/人数/币种/硬约束），同样一轮 ≤3 问。
 - **规则 2：偏好反映在每个产出里。** 不是"我知道你的忌口"然后给标准餐厅 —— 是**按 preferences.json 的忌口与住宿类型实际过滤**（偏好值以 preferences.json 为准，不要凭印象假设某用户是什么风格）。每个 bullet 都要贴用户偏好。
 - **规则 3：日程要现实。** 不要每天 7-8 个景点。按用户 pace 偏好（relaxed / moderate / packed）控制密度；地理就近分组；加 buffer 时间。
-- **规则 4：应急预留从预算内扣。** 先从总预算留出 10-20%（默认 15%）reserve，分类只分剩余——分类合计 + reserve = 用户报的总预算。突发开支必有，但预算是硬约束，总承诺绝不超过它。
+- **规则 4：应急预留从预算内扣。** 先从总预算留出 10-20%（默认 15%）reserve，分类只分剩余——分类合计 + reserve = 用户报的总预算，`plan_generator.py` 精确到分校验这个等式。按目的地调占比用 `allocations` 参数传五类占比（合计 = 1），不要手改结果。突发开支必有，但预算是硬约束，总承诺绝不超过它。
 - **规则 5：可预订项突出标 "Book NOW"。** 热门景点/米其林/热门活动会售罄，准备时间线要前置。
 - **规则 6：文化禁忌按目的地查。** 模板见 `references/cultural_etiquette.md`（dining / dressing / greeting / safety，国家特定）。
 - **规则 7：交通/车程时间必须核验，禁凭空估算。** 模型对驾驶/船程/转场时间系统性乐观 30-50%。任何"X 到 Y 需 N 小时"必须用搜索工具核实真实数据（或明确标"待核"），**排错车程会毁掉一整天行程**。**降级**：无搜索工具 → 所有时长标"待用户核实"，不要填一个假数。
@@ -59,10 +61,10 @@ description: >
 - ❌ 用户说"改一下第 N 天"就整包重新生成 → 先 `travel_db.py locked <trip_id>`，只动未锁部分（规则 10）
 - ❌ 按"通用攻略"组织行程 → 必须按用户作息（**示例**：某用户是夜猫子就不排早 8 点出发；实际以该用户 preferences.json 的 pace/作息为准，别套用示例）
 - ⚠️ 目的地**当前**信息（签证/安全/节庆/物价）用搜索工具查，模型知识可能过期
-- ⚠️ 预算默认 35/25/25/10/5（住宿/食/活动/交通/其它）→ 按目的地调（东京食贵→食30%住30%；东南亚→住25%食20%；含一日游→活动30%）
-- ⚠️ HTML **多块**发布用 `python3 scripts/build_feishu_doc.py`，别用单页发布器（单页发布器 index 固定会让多块倒序）；单页才用单页发布器
-- ⚠️ `python3 scripts/make_map.py` **前先跑** `python3 scripts/fetch_coastline.py --bbox <s,w,n,e>` 取地理数据，否则报错；内陆目的地加 `--skip-ne` 或跳过地图
-- ⚠️ HTML 交付统一用 `python3 scripts/deliver.py <文件或目录> --title X`——**默认只本地交付 HTML，不上传任何平台**；确认内容无敏感信息后，再加 `--publish` 显式上传飞书（见下方「模块边界」）
+- ⚠️ 预算默认 35/25/25/10/5（住宿/食/活动/交通/其它）→ 按目的地调（东京食贵→食30%住30%；东南亚→住25%食20%；含一日游→活动30%），调法 = 给 `calculate_budget_breakdown` 传 `allocations={...}`（五类合计 1）
+- ⚠️ HTML **多块**发布用 `python3 scripts/build_feishu_doc.py`，别用单页发布器（单页发布器 index 固定会让多块倒序）；`deliver.py --publish` 会自动选：单页优先单页发布器，没有就把单页当 1 块走多块发布器
+- ⚠️ `python3 scripts/make_map.py` **前先跑** `python3 scripts/fetch_coastline.py --bbox <s,w,n,e>` 取地理数据（缺文件会报错并给出命令）；内陆目的地 `fetch_coastline.py --skip-osm` + `make_map.py --no-coast`，或跳过地图。数据层（坐标/面板/航段/配色）按目的地换：改 `make_map.py` 顶部 `DATA` 段或 `--data my.json`
+- ⚠️ HTML 交付统一用 `python3 scripts/deliver.py <文件或目录> --title X`——**默认只本地交付 HTML，不上传任何平台**（退出码 0）；确认内容无敏感信息后，再加 `--publish` 显式上传飞书（见下方「模块边界」）。`--publish` 缺凭据 / 缺 `FEISHU_BOX_COMPONENT_ID` / 无发布器时会说明原因并**退出码 2**，不要把它当成"已发出"；先用 `--check` 探测
 - ⚠️ HTML 发送前若环境有截图工具（如 Playwright）**截图自查对比度**；无则跳过。iframe 嵌入环境（很多富文本/文档组件）无 same-origin，页内锚点必须用 JS `scrollIntoView`（详见 html-delivery.md §7）
 
 ## 工作流程
@@ -75,7 +77,7 @@ description: >
 | 4     | 搜索目的地最新信息（10 主题）                                | `references/destination-research.md`                         |
 | 5     | 生成完整产出（日程 / 预算 / 清单 / 禁忌 / 准备 timeline）    | `references/plan-generation.md`                              |
 | 6     | 产出自查（交通 / 开放时间 / 预算加总 / 节奏 / 硬约束零违规） | `references/plan-generation.md` §产出自查                    |
-| 7     | 用户确认后：存行程 + 锁定已确认项；再问是否沉淀偏好          | `travel_db.py add_trip / lock`（规则 10）                    |
+| 7     | 用户确认后：存行程 + 锁定已确认项；再问是否沉淀偏好          | `python3 scripts/travel_db.py add_trip --file trip.json` → `lock <trip_id> "<内容>"`（规则 10） |
 | **8** | **（可选）把 Step 5 内容做成 HTML 单页并交付**               | `references/html-delivery.md` → `python3 scripts/deliver.py` |
 
 > **Step 8 何时做**：用户想要"好看的攻略 / 发给同行 / 精美文档 / 单页"时。**默认先给 markdown（Step 5）**，HTML 是升级交付，非每次必做。做时严守规则 8。
@@ -112,15 +114,15 @@ $TRAVEL_PLANNER_HOME/            # 环境变量指定；缺省 = ~/.travel_plann
 └── trips.json                   # 多个行程（idea / upcoming / current / past 四态）
 ```
 
-宿主可设 `TRAVEL_PLANNER_HOME` 把数据放到该 agent 的工作区内，实现多用户/多 agent 隔离。
+宿主可设 `TRAVEL_PLANNER_HOME` 把数据放到该 agent 的工作区内，实现多用户/多 agent 隔离（脚本只会给**自己新建**的目录/文件设 0700/0600，不会改已存在目录的权限）。写入是原子的；若某个 JSON 损坏，脚本会把它改名为 `*.corrupt-<时间>` 保留并报错，**不会静默当成空库覆盖**——看到这个报错先把损坏文件给用户看。
 
 ## Evals
 
 **可运行测试**（`python3 tests/test_travel_db.py` + `python3 tests/test_plan_generator.py` + `python3 tests/test_security.py`，纯标准库）：
 
-- `test_travel_db.py` — 行为 + 隐私：偏好读写、行程 CRUD、锁定/解锁、`update_trip` 不可覆盖 locked、CLI 命令、文件权限 0700/0600、数据目录隔离、已删功能（含 stats/export）不复现
-- `test_plan_generator.py` — 输入校验：缺预算/天数/币种/气候/日期必须 `ValueError`；预算分解含 10-20% 应急预留；占位行程生成器已删不复现、脚本无 "to be customized" 残留
-- `test_security.py` — 安全边界：飞书 URL 白名单（7 种伪装全拒）、默认本地交付不读凭据、订票链接 XSS 转义、发布器不从 CWD 加载
+- `test_travel_db.py`（31 例）— 行为 + 隐私 + 数据完整性：偏好读写、行程 CRUD、锁定/解锁、`update_trip` 不可覆盖 locked、CLI 命令（含 `save_preferences` / `add_trip` / `reset --yes`）、原子写（失败写不动原文件）、损坏 JSON 改名保留并报错、并发写不丢更新、只给自建目录设 0700/0600、已存在目录权限不动、数据目录隔离、已删功能（含 stats/export）不复现
+- `test_plan_generator.py`（23 例）— 输入校验与确定性：缺预算/天数/币种/气候/日期必须 `ValueError`；分类合计 + 应急预留 == 总预算精确到分（含 1234.56 之类的刁钻数）；自定义 `allocations` 校验；带时区日期可用；装备清单顺序稳定、按天数算件数；占位行程生成器已删不复现
+- `test_security.py`（17 例）— 安全边界与交付语义：飞书 URL 白名单（7 种伪装全拒）、默认本地交付不读凭据、`--check` 退出码 0 且报告组件 id、`--publish` 缺凭据/缺组件 id 退出码 2、发布器失败退出码 3、白名单环境变量透传、订票链接对随仓范例注入成功且幂等、XSS 转义、发布器不从 CWD 加载
 - 三者应全绿；改动脚本后先跑通再发布。
 
 **触发正例**（should_load）：
